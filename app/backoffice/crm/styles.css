@@ -1,0 +1,72 @@
+.crm-page { display:grid; gap:20px; padding-bottom:80px; }
+.crm-page .backoffice-hero { padding-bottom:0; }
+.crm-jump,.crm-inline-form { display:flex; flex-wrap:wrap; align-items:end; gap:14px; }
+.crm-jump a { padding:10px 14px; border-radius:12px; background:white; border:1px solid var(--line); font-weight:700; }
+.crm-form-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+.crm-form-grid .form-card { padding:20px; box-shadow:none; }
+.crm-inline-form .field { min-width:170px; margin:0; }
+.crm-table-wrap { overflow-x:auto; }
+.crm-table { width:100%; border-collapse:collapse; text-align:left; }
+.crm-table th,.crm-table td { padding:12px; border-bottom:1px solid var(--line); }
+.crm-summary { display:flex; flex-wrap:wrap; gap:12px; }
+.crm-summary span { padding:12px 15px; border-radius:12px; background:#f3f5fa; }
+.crm-class-members { display:grid; gap:5px; margin-top:8px; font-size:.9rem; }
+.crm-class-members form { display:flex; justify-content:space-between; gap:12px; }
+.crm-class-members button { border:0; background:transparent; color:#2454ff; cursor:pointer; text-decoration:underline; }
+.admin-site-header nav { white-space:nowrap; }
+.crm-workspace { display:grid; grid-template-columns:238px minmax(0,1fr); min-height:100vh; background:#edf0f6; }
+.crm-workspace-main { min-width:0; }
+.crm-workspace-main .content { width:min(100% - 48px,1180px); }
+.crm-sidebar { position:sticky; top:0; height:100vh; overflow-y:auto; padding:28px 14px; background:#0b1933; color:#fff; }
+.crm-sidebar-title { margin:0 12px 32px; font-size:1.3rem; font-weight:900; letter-spacing:-.04em; }
+.crm-sidebar-title span { color:#74dfd7; }
+.crm-sidebar nav,.crm-sidebar-group { display:grid; gap:5px; }
+.crm-sidebar-group { margin-bottom:22px; }
+.crm-sidebar-group>strong { margin:0 12px 6px; color:#a9b9d6; font-size:.71rem; letter-spacing:.09em; text-transform:uppercase; }
+.crm-sidebar a { display:block; padding:10px 12px; border-radius:10px; color:#e8edf7; font-size:.91rem; font-weight:650; text-decoration:none; }
+.crm-sidebar a:hover,.crm-sidebar a[aria-current="page"] { background:#203758; color:#fff; }
+.crm-search { display:flex; flex-wrap:wrap; align-items:end; gap:12px; margin-bottom:18px; }
+.crm-search .field { min-width:min(100%,260px); margin:0; }
+.crm-entry-list { display:grid; gap:14px; padding-bottom:70px; }
+.crm-entry { overflow-wrap:anywhere; }
+.crm-entry-head { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+.crm-entry p { white-space:pre-wrap; }
+.crm-entry-meta { color:var(--muted); font-size:.88rem; }
+.crm-entry form { display:flex; align-items:end; flex-wrap:wrap; gap:10px; }
+.crm-entry form .field { margin:0; }
+@media (max-width:900px) { .crm-workspace { grid-template-columns:1fr; }.crm-sidebar { position:relative; height:auto; padding:14px; }.crm-sidebar-title { margin:0 10px 10px; }.crm-sidebar nav { display:flex; gap:16px; overflow-x:auto; }.crm-sidebar-group { display:flex; flex:0 0 auto; align-items:center; margin:0; }.crm-sidebar-group>strong { display:none; }.crm-sidebar a { white-space:nowrap; }.crm-workspace-main .content { width:min(100% - 28px,1180px); } }
+@media (max-width:900px) { .admin-site-header { overflow-x:auto; gap:18px; }.admin-site-header nav { min-width:max-content; }.admin-site-header nav>a { display:inline-flex; }.admin-site-header nav span { display:none; }.admin-site-header .brand-logo { width:100px; } }
+@media (max-width:850px) { .crm-form-grid { grid-template-columns:1fr; } .crm-page .status-item { align-items:start; flex-direction:column; } }
+/* Shared management identity. Public reader styles remain scoped separately. */
+.crm-sidebar { background:#172033; }
+.crm-sidebar-top { display:flex; align-items:flex-start; gap:8px; margin-bottom:28px; }
+.crm-sidebar-title { margin:0 8px; font-size:1.3rem; }
+.crm-sidebar-title span { display:block; margin-top:5px; color:#c3c9fa; font-size:.73rem; letter-spacing:.02em; }
+.crm-menu-toggle { flex-shrink:0; padding:7px; border:1px solid #47516a; border-radius:8px; background:transparent; color:#fff; cursor:pointer; }
+.crm-sidebar a { display:flex; align-items:center; gap:10px; }
+.crm-sidebar a[aria-current="page"] { background:linear-gradient(115deg,#6553d9,#367bd8); }
+.crm-sidebar a:focus-visible,.crm-menu-toggle:focus-visible { outline:3px solid #b6b3ff; outline-offset:3px; }
+.crm-workspace:has(.crm-sidebar-collapsed) { grid-template-columns:76px minmax(0,1fr); }
+.crm-sidebar-collapsed .crm-sidebar-title,.crm-sidebar-collapsed .crm-sidebar-group>strong,.crm-sidebar-collapsed a span { display:none; }
+.crm-sidebar-collapsed .crm-sidebar-top { justify-content:center; }
+.crm-sidebar-collapsed a { justify-content:center; padding:12px 8px; }
+@media(max-width:900px){
+ .crm-workspace,.crm-workspace:has(.crm-sidebar-collapsed) { grid-template-columns:1fr; }
+ .crm-sidebar,.crm-sidebar-collapsed { height:auto; position:relative; padding:14px; }
+ .crm-sidebar nav { display:grid; overflow:visible; }
+ .crm-sidebar-group { display:grid; }
+ .crm-sidebar-group>strong { display:block; }
+ .crm-sidebar-top { margin-bottom:14px; justify-content:space-between; }
+ .crm-sidebar-collapsed .crm-sidebar-title { display:block; }
+ .crm-sidebar-collapsed nav { display:none; }
+ .crm-sidebar-collapsed .crm-sidebar-top { justify-content:space-between; margin-bottom:0; }
+ .crm-sidebar a { white-space:normal; }
+}
+.crm-workspace-main .page-hero h1 { font-size:clamp(2rem,4.4vw,3.5rem); line-height:1.12; font-weight:600; }
+.crm-workspace-main .dashboard-card { margin-bottom:20px; }
+.crm-workspace-main .dashboard-card h2 { margin:0 0 14px; font-size:1.25rem; font-weight:650; }
+.crm-workspace-main .dashboard-card h3 { margin:24px 0 12px; font-size:1.04rem; font-weight:650; }
+.crm-workspace-main .dashboard-card p { margin:10px 0; line-height:1.6; }
+.crm-checks { display:flex; flex-wrap:wrap; gap:12px 22px; padding:12px 0; border:0; margin:10px 0; }
+.crm-checks legend { font-weight:650; margin-bottom:8px; }
+.crm-checks label { display:flex; align-items:center; gap:8px; }

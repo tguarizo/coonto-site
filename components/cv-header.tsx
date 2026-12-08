@@ -1,0 +1,31 @@
+import Link from "next/link";
+import { getCurrentUser } from "@/lib/auth";
+
+const links = [
+  { href: "/obras", label: "Obras" },
+  { href: "/alunos", label: "Para alunos" },
+  { href: "/escolas", label: "Para escolas" },
+  { href: "/licencas", label: "Licenças" },
+  { href: "/como-funciona", label: "Como funciona" },
+];
+
+export async function CvHeader({ atual = "", corporate = false }: { atual?: string; corporate?: boolean }) {
+  const user = await getCurrentUser().catch(() => null);
+  const conta = user ? { href: "/ambientes", label: "Minha área" } : { href: "/login?return_to=%2Fambientes", label: "Entrar" };
+  const nav = corporate
+    ? [{ href: "/corporate#como", label: "Como funciona" }, { href: "/corporate#exemplo", label: "Exemplo" }, { href: "/corporate#proposta", label: "Proposta" }]
+    : links;
+  const outro = corporate ? { href: "/", label: "Coonto para leitura" } : { href: "/corporate", label: "Para empresas" };
+  return <header className="cv-head"><div className="cv-wrap cv-head-in">
+    <Link className="cv-logo" href={corporate ? "/corporate" : "/"} aria-label="Coonto · início"><img src="/images/coonto-logo.png" alt="Coonto" /></Link>
+    {corporate && <span className="cv-corp-badge">CORPORATE</span>}
+    <nav className="cv-nav" aria-label="Navegação principal">
+      {nav.map(l => <a key={l.href} href={l.href} aria-current={atual === l.href ? "page" : undefined}>{l.label}</a>)}
+      <a className="cv-nav-soft" href={outro.href}>{outro.label}</a>
+      <a className="cv-btn cv-btn-main cv-btn-small" href={conta.href}>{conta.label}</a>
+    </nav>
+    <details className="cv-menu"><summary aria-label="Abrir menu">Menu</summary><nav aria-label="Menu">
+      {nav.map(l => <a key={l.href} href={l.href}>{l.label}</a>)}<a href={outro.href}>{outro.label}</a><a href={conta.href}>{conta.label}</a>
+    </nav></details>
+  </div></header>;
+}

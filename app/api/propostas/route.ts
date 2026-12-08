@@ -1,0 +1,29 @@
+import { query } from "@/lib/db";
+import { recordCrmEvent } from "@/lib/crm-events";
+
+const kinds = ["sala", "escola", "rede", "governo", "empresa"] as const;
+const text = (v: unknown, max: number) => String(v ?? "").trim().slice(0, max);
+
+export async function POST(request: Request) {
+  try {
+    const body = await request.json() as Record<string, unknown>;
+    const kind = text(body.kind, 20) as typeof kinds[number];
+    const name = text(body.name, 160), email = text(body.email, 320).toLowerCase(), organization = text(body.organization, 200);
+    if (!kinds.includes(kind) || !name || !organization || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
+      return Response.json({ error: "Dados incompletos" }, { status: 400 });
+    if (text(body.website, 200)) return Response.json({ ok: true }, { status: 201 }); // armadilha para robôs
+    const line = kind === "empresa" ? "corporate" : "literatura";
+    const people = Number.parseInt(text(body.people, 9), 10);
+    const id = crypto.randomUUID();
+    await query(`INSERT INTO license_requests (id,line,kind,name,email,phone,organization,role,people,city,state,works,message)
+      VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13)`,
+      [id, line, kind, name, email, text(body.phone, 40) || null, organization, text(body.role, 120) || null,
+        Number.isFinite(people) && people > 0 ? people : null, text(body.city, 120) || null, text(body.state, 2).toUpperCase() || null,
+        text(body.works, 400) || null, text(body.message, 4000) || null]);
+    await recordCrmEvent({ type: "license_request_received", relatedType: "license_request", relatedId: id, channel: `${line}:${kind}` });
+    return Response.json({ ok: true }, { status: 201 });
+  } catch (error) {
+    console.error("license_request_failed", error);
+    return Response.json({ error: "Serviço temporariamente indisponível" }, { status: 503 });
+  }
+}

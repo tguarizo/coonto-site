@@ -1,0 +1,14 @@
+node_modules/
+.next/
+.env
+backups/
+support/
+*.tar.gz
+*.log
+*.exe
+Melhorias tony/
+*.tsbuildinfo
+
+/audio/
+AGENTS.md
+CLAUDE.md
