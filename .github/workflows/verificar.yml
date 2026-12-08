@@ -1,0 +1,12 @@
+name: Verificar endereços (DNS e HTTPS)
+on:
+  workflow_dispatch:
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for h in novo.coonto.com corporate.coonto.com coonto.com; do
+            echo "== $h"; dig +short A $h; dig +short CNAME $h
+            curl -sS -o /dev/null -m 20 -w "HTTPS %{http_code} · certificado verificado: %{ssl_verify_result}\n" https://$h/ || echo "HTTPS sem resposta"
+          done
