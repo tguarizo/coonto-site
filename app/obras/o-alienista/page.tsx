@@ -7,7 +7,7 @@ export const metadata = { title: "O Alienista, de Machado de Assis — Coonto" }
 export default function Alienista() {
   const o = obras[0];
   const img = (f: string) => `/ler/img/alienista/${f}`;
-  return <main className="cv">
+  return <main className="cv cv-claro">
     <CvHeader atual="/obras" />
     <section className="cv-hero cv-dark"><div className="cv-wrap cv-hero-in">
       <div><p className="cv-kicker">{o.autor} · {o.ano}</p><h1>{o.titulo}</h1>

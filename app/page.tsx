@@ -6,7 +6,7 @@ export const dynamic = "force-dynamic";
 
 export default function Home() {
   const alienista = obras[0];
-  return <main className="cv">
+  return <main className="cv cv-claro">
     <CvHeader />
     <section className="cv-hero cv-dark"><div className="cv-wrap cv-hero-in">
       <div>

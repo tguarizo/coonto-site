@@ -10,7 +10,7 @@ function Preco({ valor, sufixo }: { valor: string; sufixo: string }) {
 }
 
 export default function Licencas() {
-  return <main className="cv">
+  return <main className="cv cv-claro">
     <CvHeader atual="/licencas" />
     <section className="cv-sec cv-dark"><div className="cv-wrap">
       <div className="cv-sec-head" style={{ marginBottom: 0 }}><p className="cv-kicker">Licenças</p><h1>Duas licenças, todas as obras.</h1>

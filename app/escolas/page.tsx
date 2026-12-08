@@ -6,7 +6,7 @@ import { lerHref } from "@/lib/site";
 export const metadata = { title: "Coonto para escolas, redes e governo" };
 
 export default function Escolas() {
-  return <main className="cv">
+  return <main className="cv cv-claro">
     <CvHeader atual="/escolas" />
     <section className="cv-hero cv-dark"><div className="cv-wrap cv-hero-in">
       <div><p className="cv-kicker">Para escolas e professores</p><h1>Sua turma lendo os clássicos <em>de verdade.</em></h1>

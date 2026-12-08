@@ -5,7 +5,7 @@ import { lerHref } from "@/lib/site";
 export const metadata = { title: "Coonto para alunos — clássicos do vestibular de um jeito que fica" };
 
 export default function Alunos() {
-  return <main className="cv">
+  return <main className="cv cv-claro">
     <CvHeader atual="/alunos" />
     <section className="cv-hero cv-dark"><div className="cv-wrap cv-hero-in">
       <div><p className="cv-kicker">Para alunos e famílias</p><h1>O livro do vestibular, <em>sem travar na página 10.</em></h1>

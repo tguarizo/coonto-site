@@ -8,7 +8,7 @@ type Kind = "sala" | "escola" | "rede" | "governo";
 export default async function Proposta({ searchParams }: { searchParams: Promise<{ tipo?: string }> }) {
   const tipo = (await searchParams).tipo;
   const initial: Kind = (["sala", "escola", "rede", "governo"] as const).includes(tipo as Kind) ? tipo as Kind : "escola";
-  return <main className="cv">
+  return <main className="cv cv-claro">
     <CvHeader />
     <section className="cv-sec cv-dark"><div className="cv-wrap cv-split" style={{ alignItems: "start" }}>
       <div><p className="cv-kicker">Licença institucional</p><h1>Solicitar proposta</h1>

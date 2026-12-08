@@ -5,7 +5,7 @@ import { lerHref, site } from "@/lib/site";
 export const metadata = { title: "Como funciona o Coonto" };
 
 export default function ComoFunciona() {
-  return <main className="cv">
+  return <main className="cv cv-claro">
     <CvHeader atual="/como-funciona" />
     <section className="cv-sec cv-dark"><div className="cv-wrap"><div className="cv-sec-head" style={{ marginBottom: 0 }}><p className="cv-kicker">Como funciona</p><h1>{site.frase}</h1><p className="cv-lead">{site.definicao}</p></div></div></section>
     <section className="cv-sec"><div className="cv-wrap">

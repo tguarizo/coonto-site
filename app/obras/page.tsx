@@ -5,7 +5,7 @@ import { obras, emProducao, lerHref } from "@/lib/site";
 export const metadata = { title: "Obras — Coonto" };
 
 export default function Obras() {
-  return <main className="cv">
+  return <main className="cv cv-claro">
     <CvHeader atual="/obras" />
     <section className="cv-sec cv-dark"><div className="cv-wrap"><div className="cv-sec-head" style={{ marginBottom: 0 }}><p className="cv-kicker">Obras</p><h1>Clássicos para viver por dentro.</h1><p className="cv-lead">Cada obra passa por roteiro, revisão, imagens e vozes antes de entrar no site. Por isso o catálogo cresce aos poucos, com qualidade.</p></div></div></section>
     <section className="cv-sec"><div className="cv-wrap"><div className="cv-works">

@@ -7,7 +7,7 @@ const roles = ["influenciador", "educador", "comercial", "curador"];
 
 export default async function Parceiros({ searchParams }: { searchParams: Promise<{ tipo?: string }> }) {
   const tipo = (await searchParams).tipo || "";
-  return <main className="cv">
+  return <main className="cv cv-claro">
     <CvHeader atual="/parceiros" />
     <section className="cv-hero cv-dark"><div className="cv-wrap cv-hero-in">
       <div><p className="cv-kicker">Parceiros</p><h1>Leve os clássicos <em>para quem te acompanha.</em></h1>

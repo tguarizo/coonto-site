@@ -6,7 +6,7 @@ import { lerHref } from "@/lib/site";
 export const metadata = { title: "Coonto Corporate — treinamento em forma de história" };
 
 export default function Corporate() {
-  return <main className="cv cv-corp">
+  return <main className="cv cv-corp cv-claro">
     <CvHeader corporate />
     <section className="cv-hero cv-dark"><div className="cv-wrap cv-hero-in">
       <div><p className="cv-kicker">Coonto Corporate</p><h1>Treinamento que a equipe <em>vive por dentro.</em></h1>

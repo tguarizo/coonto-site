@@ -178,3 +178,6 @@
 .cv-claro .cv-logo img { filter:none; }
 .cv-claro .cv-logo img { content:url(/images/coonto-logo-escuro.png); }
 .cv-claro .cv-nav a:hover,.cv-claro .cv-nav a[aria-current=page] { color:#7419de; }
+.cv-claro.cv-corp .cv-hero h1 em { background:none; color:#0f9e6a; }
+.cv-claro.cv-corp .cv-dark .cv-kicker { color:#0f9e6a; }
+.cv-claro.cv-corp .cv-ex { background:#0f1f45 !important; }
