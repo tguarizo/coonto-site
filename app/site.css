@@ -1,5 +1,5 @@
 /* Site novo (dez/2026) — páginas públicas. Prefixo cv- para não colidir com o CSS antigo. */
-.cv { --ink:#0d1526; --navy:#08132b; --navy2:#0f1f45; --blue:#2454ff; --cyan:#15c9dc; --coral:#ff6b4a; --mint:#3fe0a8; --gold:#ffcf5a; --paper:#f4f6fb; --muted:#5d6782; --line:#dde3ef;
+.cv { --ink:#0d1526; --navy:#08132b; --navy2:#0f1f45; --blue:#2454ff; --cyan:#15c9dc; --coral:#8b2cf5; --coral-soft:#c88bff; --mint:#3fe0a8; --gold:#ffcf5a; --paper:#f4f6fb; --muted:#5d6782; --line:#dde3ef;
   background:var(--paper); color:var(--ink); min-height:100vh; font-family:Inter,"Segoe UI",Arial,sans-serif; }
 .cv img { max-width:100%; display:block; }
 .cv-wrap { width:min(1160px,calc(100% - 40px)); margin:0 auto; }
@@ -34,7 +34,7 @@
 .cv-btn { display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:50px; padding:0 24px; border-radius:999px; font-weight:850; border:0; cursor:pointer; transition:transform .15s ease,background .15s ease; text-align:center; }
 .cv-btn:hover { transform:translateY(-2px); }
 .cv-btn-main { background:var(--coral); color:#fff; }
-.cv-btn-main:hover { background:#f2552f; }
+.cv-btn-main:hover { background:#7419de; }
 .cv-btn-blue { background:var(--blue); color:#fff; }
 .cv-btn-line { border:1.5px solid currentColor; background:transparent; }
 .cv-btn-small { min-height:40px; padding:0 18px; font-size:.9rem; }
@@ -43,7 +43,7 @@
 /* hero */
 .cv-hero { position:relative; overflow:hidden; }
 .cv-hero-in { display:grid; grid-template-columns:1.05fr .95fr; gap:48px; align-items:center; padding:72px 0 84px; }
-.cv-hero h1 em { font-style:normal; color:var(--coral); }
+.cv-hero h1 em { font-style:normal; background:linear-gradient(90deg,#c88bff,#2ec8f5); -webkit-background-clip:text; background-clip:text; color:transparent; }
 .cv-hero-art { position:relative; border-radius:26px; overflow:hidden; aspect-ratio:4/3.3; box-shadow:0 30px 80px rgba(0,0,0,.45); }
 .cv-hero-art img { width:100%; height:100%; object-fit:cover; }
 .cv-hero-art figcaption { position:absolute; inset:auto 0 0 0; padding:22px 24px; background:linear-gradient(transparent,rgba(5,12,28,.92)); color:#fff; }
@@ -101,7 +101,7 @@
 .cv-plans { display:grid; grid-template-columns:1fr 1fr; gap:20px; max-width:880px; }
 .cv-plan { background:#fff; border:1px solid var(--line); border-radius:24px; padding:32px; display:flex; flex-direction:column; gap:12px; }
 .cv-plan-hl { border:2px solid var(--coral); }
-.cv-plan-tag { align-self:flex-start; font-size:.72rem; font-weight:900; letter-spacing:.1em; text-transform:uppercase; background:#fff0eb; color:#d9441f; padding:6px 10px; border-radius:999px; }
+.cv-plan-tag { align-self:flex-start; font-size:.72rem; font-weight:900; letter-spacing:.1em; text-transform:uppercase; background:#f3e8ff; color:#7419de; padding:6px 10px; border-radius:999px; }
 .cv-price { font-size:2.1rem; font-weight:900; letter-spacing:-.03em; }
 .cv-price small { font-size:.95rem; color:var(--muted); font-weight:650; letter-spacing:0; }
 .cv-plan .cv-list { margin:6px 0 10px; }
@@ -152,7 +152,7 @@
 .cv-corp { --coral:#3fe0a8; }
 .cv-corp .cv-btn-main { color:#06261a; }
 .cv-corp .cv-btn-main:hover { background:#2fcf96; }
-.cv-corp .cv-hero h1 em { color:var(--mint); }
+.cv-corp .cv-hero h1 em { background:none; color:var(--mint); }
 .cv-corp .cv-list li::before { background:var(--mint); }
 .cv-corp-badge { display:inline-block; margin-left:10px; padding:4px 10px; border-radius:999px; background:var(--mint); color:#06261a; font-size:.72rem; font-weight:900; letter-spacing:.08em; vertical-align:middle; }
 .cv-ex::before { display:none !important; }
