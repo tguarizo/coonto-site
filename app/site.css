@@ -157,3 +157,24 @@
 .cv-corp-badge { display:inline-block; margin-left:10px; padding:4px 10px; border-radius:999px; background:var(--mint); color:#06261a; font-size:.72rem; font-weight:900; letter-spacing:.08em; vertical-align:middle; }
 .cv-ex::before { display:none !important; }
 .cv-doors-2 { grid-template-columns:1fr 1fr; } @media (max-width:560px){ .cv-doors-2{grid-template-columns:1fr} }
+
+/* Tema claro (em teste): as faixas escuras viram claras, com o roxo do logo nos detalhes */
+.cv-claro .cv-dark { background:linear-gradient(180deg,#ffffff 0%,#eef1f8 100%); color:var(--ink); }
+.cv-claro .cv-dark .cv-lead,.cv-claro .cv-dark p { color:var(--muted); }
+.cv-claro .cv-dark .cv-kicker { color:#7419de; }
+.cv-claro .cv-hero h1 em { background:linear-gradient(90deg,#8b2cf5,#1aa7e0); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.cv-claro .cv-dark .cv-btn-line { color:var(--ink); }
+.cv-claro .cv-note { color:var(--muted) !important; }
+.cv-claro .cv-hero-art { box-shadow:0 30px 70px rgba(8,19,43,.22); }
+.cv-claro .cv-dark .cv-list li::before { background:var(--coral); }
+.cv-claro .cv-dark .cv-inst div { border-color:var(--line); background:#fff; }
+.cv-claro .cv-dark .cv-inst strong { color:var(--ink); }
+.cv-claro .cv-dark .cv-inst span { color:var(--muted); }
+.cv-claro .cv-dark .cv-facts span { background:#fff; border-color:var(--line); }
+.cv-claro .cv-dark .cv-door p { color:rgba(255,255,255,.85) !important; }
+.cv-claro .cv-head { background:rgba(255,255,255,.96); color:var(--ink); border-bottom-color:var(--line); }
+.cv-claro .cv-nav .cv-nav-soft { color:var(--muted); }
+.cv-claro .cv-menu summary { border-color:var(--line); }
+.cv-claro .cv-logo img { filter:none; }
+.cv-claro .cv-logo img { content:url(/images/coonto-logo-escuro.png); }
+.cv-claro .cv-nav a:hover,.cv-claro .cv-nav a[aria-current=page] { color:#7419de; }
