@@ -3,13 +3,13 @@ name: Deploy do site novo (ambiente de teste)
 # Só roda manualmente. Instala o site novo numa pasta própria da mesma VPS
 # (/opt/coonto/novo), com .env, banco e porta próprios: o coonto.com atual não é tocado.
 # Antes da primeira vez: no servidor, criar a pasta e rodar `sudo ./coonto.sh configure`
-# com DOMAIN=novo.coonto.com.br e uma APP_PORT livre.
+# com DOMAIN=novo.coonto.com e uma APP_PORT livre.
 on:
   workflow_dispatch:
 
 jobs:
   deploy:
-    name: Deploy para novo.coonto.com.br (teste)
+    name: Deploy para novo.coonto.com (teste)
     runs-on: ubuntu-latest
 
     steps:
