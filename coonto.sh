@@ -6,6 +6,7 @@ cd "$ROOT_DIR"
 COMMAND="${1:-help}"
 ORIGINAL_ARGS=("$@")
 export COMPOSE_PROJECT_NAME="coonto-$(basename "$ROOT_DIR")"
+export APP_IMAGE="${COMPOSE_PROJECT_NAME}-app"  # imagem própria por pasta: teste e produção não dividem a mesma tag
 
 log(){ printf '\n[Coonto] %s\n' "$*"; }
 warn(){ printf '\n[Coonto][ATENÇÃO] %s\n' "$*" >&2; }
@@ -188,7 +189,7 @@ backup(){ load_env; bash scripts/backup.sh; }
 
 deploy(){
   as_root "$@"; install_prerequisites; [[ -f .env ]] || configure; preflight; load_env
-  if docker image inspect coonto-app:current >/dev/null 2>&1; then docker tag coonto-app:current coonto-app:previous; fi
+  if docker image inspect "${APP_IMAGE}:current" >/dev/null 2>&1; then docker tag "${APP_IMAGE}:current" "${APP_IMAGE}:previous"; fi
   if docker compose ps --status running 2>/dev/null | grep 'db' >/dev/null; then log "Gerando backup antes da atualização"; backup; fi
   log "Iniciando PostgreSQL"
   docker compose up -d db
@@ -208,7 +209,7 @@ deploy(){
 
 status(){ load_env; docker compose ps; echo; systemctl is-active "$CADDY_SERVICE" || true; caddy validate --config "$CADDYFILE" --adapter caddyfile || true; echo; curl -fsS --max-time 10 "http://127.0.0.1:${APP_PORT}/api/health" || true; echo; }
 diagnose(){ status; echo; docker compose logs --tail=80 app; }
-rollback(){ as_root "$@"; load_env; docker image inspect coonto-app:previous >/dev/null 2>&1 || fail "Nenhuma imagem anterior disponível."; docker tag coonto-app:current coonto-app:failed-$(date -u +%Y%m%dT%H%M%SZ); docker tag coonto-app:previous coonto-app:current; docker compose up -d --no-build app; wait_health; log "Rollback da aplicação concluído."; }
+rollback(){ as_root "$@"; load_env; docker image inspect "${APP_IMAGE}:previous" >/dev/null 2>&1 || fail "Nenhuma imagem anterior disponível."; docker tag "${APP_IMAGE}:current" "${APP_IMAGE}:failed-"$(date -u +%Y%m%dT%H%M%SZ); docker tag "${APP_IMAGE}:previous" "${APP_IMAGE}:current"; docker compose up -d --no-build app; wait_health; log "Rollback da aplicação concluído."; }
 report(){ bash scripts/report.sh; }
 restore(){ as_root "$@"; load_env; local file="${2:-}"; [[ -f "$file" ]] || fail "Informe um arquivo .sql.gz existente."; bash scripts/restore.sh "$file"; }
 

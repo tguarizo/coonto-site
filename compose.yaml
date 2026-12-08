@@ -31,7 +31,7 @@ services:
     command: ["sh", "-c", "set -e; for file in /migrations/*.sql; do echo Applying $$file; psql -v ON_ERROR_STOP=1 -h db -U ${POSTGRES_USER} -d ${POSTGRES_DB} -f $$file; done"]
 
   app:
-    image: coonto-app:current
+    image: ${APP_IMAGE:-coonto-app}:current
     build: { context: . }
     restart: unless-stopped
     depends_on:
