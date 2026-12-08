@@ -11,3 +11,8 @@ jobs:
             curl -sS -o /dev/null -m 20 -w "HTTP %{http_code} -> %{redirect_url}\n" http://$h/ || echo "HTTP sem resposta"
             curl -sS -o /dev/null -m 20 -w "HTTPS %{http_code} · certificado verificado: %{ssl_verify_result}\n" https://$h/ || echo "HTTPS sem resposta"
           done
+      - run: |
+          for p in / /obras /obras/o-alienista /alunos /escolas /licencas /proposta /parceiros /como-funciona /corporate "/ler/index.html?obra=alienista&linha=literatura" /ler/img/alienista/u_s6.jpg /videos/na-escola.mp4 /login /catalogo; do
+            curl -s -o /tmp/p -m 30 -w "%{http_code} %{size_download}B  $p\n" "https://novo.coonto.com$p"
+          done
+          curl -s https://novo.coonto.com/ | grep -o '<title>[^<]*' | head -1
