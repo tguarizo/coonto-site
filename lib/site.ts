@@ -35,4 +35,4 @@ export const emProducao = [
     linha: "Uma menina pobre no Rio do fim do século XIX e a educação como saída." },
 ] as const;
 
-export const lerHref = (chave: string) => `/ler/index.html?obra=${chave}&linha=${chave === "regua" ? "corporate" : "literatura"}`;
+export const lerHref = (chave: string) => `/ler/index.html?obra=${chave}&linha=${chave === "lideranca" ? "corporate" : "literatura"}`;

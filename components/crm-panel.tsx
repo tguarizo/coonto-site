@@ -2,7 +2,7 @@ import { query } from "@/lib/db";
 import { overallReading } from "@/lib/reading-report";
 
 const etapas: [string, string][] = [["new", "Novo"], ["contacted", "Contatado"], ["proposal", "Proposta enviada"], ["won", "Fechado"], ["lost", "Perdido"]];
-const obraNome: Record<string, string> = { alienista: "O Alienista", regua: "A régua (Corporate)" };
+const obraNome: Record<string, string> = { alienista: "O Alienista", lideranca: "O Alienista · Liderança", regua: "A régua (Corporate)" };
 
 // Painel inicial do CRM: leitura no player novo e funil de propostas em colunas.
 export async function CrmPanel() {

@@ -2,7 +2,7 @@ import { query } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth";
 
 const kinds = ["inicio", "retomada", "capitulo", "decisao", "final"];
-const works = ["alienista", "regua"];
+const works = ["alienista", "lideranca", "regua"];
 const s = (v: unknown, n: number) => (v == null ? null : String(v).slice(0, n) || null);
 const i = (v: unknown) => (Number.isInteger(Number(v)) && v !== null && v !== "" ? Number(v) : null);
 

@@ -17,7 +17,7 @@ export default function Corporate() {
     <section className="cv-hero cv-dark"><div className="cv-wrap cv-hero-in">
       <div><p className="cv-kicker">Coonto Corporate · para líderes</p><h1>Os clássicos já viveram <em>o seu dilema.</em></h1>
         <p className="cv-lead" style={{ marginTop: 24 }}>Seus líderes vivem uma obra clássica, decidem no lugar dos personagens e depois discutem, em grupo, o que essas escolhas dizem sobre o trabalho de vocês. Para empresas e para o serviço público. Tudo on-line.</p>
-        <div className="cv-actions"><a className="cv-btn cv-btn-main" href="#proposta">Solicitar proposta</a><a className="cv-btn cv-btn-line" href={lerHref("alienista")}>Experimentar O Alienista</a></div>
+        <div className="cv-actions"><a className="cv-btn cv-btn-main" href="#proposta">Solicitar proposta</a><a className="cv-btn cv-btn-line" href={lerHref("lideranca")}>Experimentar O Alienista</a></div>
         <p className="cv-note">Uma obra, cerca de 40 minutos por pessoa e uma conversa em grupo.</p></div>
       <figure className="cv-hero-art"><img src="/ler/img/alienista/u_s21.jpg" alt="O doutor Bacamarte diante da vila de Itaguaí" />
         <figcaption><strong>Quem decide o que é normal?</strong><span>O Alienista, de Machado de Assis</span></figcaption></figure>
@@ -62,7 +62,7 @@ export default function Corporate() {
         {obras.map(o => <article className={`cv-work${o.img ? "" : " cv-work-soon"}`} key={o.titulo}>
           {o.img && <img src={o.img} alt="" />}
           <div className="cv-work-body"><span className="cv-kicker">{o.status} · {o.autor}</span><h3>{o.titulo}</h3><p>{o.tema}</p>
-            {o.img && <div className="cv-actions" style={{ marginTop: 8 }}><a className="cv-btn cv-btn-main cv-btn-small" href={lerHref("alienista")}>Experimentar</a></div>}</div></article>)}
+            {o.img && <div className="cv-actions" style={{ marginTop: 8 }}><a className="cv-btn cv-btn-main cv-btn-small" href={lerHref("lideranca")}>Experimentar</a></div>}</div></article>)}
       </div>
     </div></section>
 
