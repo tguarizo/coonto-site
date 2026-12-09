@@ -19,15 +19,15 @@ export function ProposalForm({ initialKind = "escola", corporate = false }: { in
     } catch { setStatus("error"); }
   }
   if (status === "ok") return <div className="cv-form cv-form-done" role="status"><strong>Pedido recebido.</strong><p>Vamos preparar a proposta e entrar em contato pelo e-mail informado.</p></div>;
-  const peopleLabel = kind === "empresa" ? "Quantas pessoas vão participar?" : "Quantos alunos, aproximadamente?";
+  const peopleLabel = corporate ? "Quantas pessoas vão participar?" : "Quantos alunos, aproximadamente?";
   return <form className="cv-form" onSubmit={submit}>
     {!corporate && <fieldset className="cv-kinds"><legend>Para quem é a licença?</legend>{(["sala", "escola", "rede", "governo"] as Kind[]).map(k => <label key={k} className={kind === k ? "on" : ""}><input type="radio" name="kind" value={k} checked={kind === k} onChange={() => setKind(k)} />{labels[k]}</label>)}</fieldset>}
-    {corporate && <input type="hidden" name="kind" value="empresa" />}
+    {corporate && <><input type="hidden" name="line" value="corporate" /><fieldset className="cv-kinds"><legend>Você é de</legend>{(["empresa", "governo"] as Kind[]).map(k => <label key={k} className={kind === k ? "on" : ""}><input type="radio" name="kind" value={k} checked={kind === k} onChange={() => setKind(k)} />{k === "empresa" ? "Empresa" : "Órgão público"}</label>)}</fieldset></>}
     <div className="cv-grid">
       <label>Seu nome<input name="name" required autoComplete="name" /></label>
       <label>E-mail<input name="email" type="email" required autoComplete="email" /></label>
-      <label>{corporate ? "Empresa" : kind === "governo" ? "Secretaria ou órgão" : kind === "rede" ? "Rede ou mantenedora" : "Escola"}<input name="organization" required autoComplete="organization" /></label>
-      <label>Seu cargo<input name="role" placeholder={corporate ? "RH, T&D, liderança…" : "Coordenação, direção, professor…"} /></label>
+      <label>{corporate ? (kind === "governo" ? "Órgão ou prefeitura" : "Empresa") : kind === "governo" ? "Secretaria ou órgão" : kind === "rede" ? "Rede ou mantenedora" : "Escola"}<input name="organization" required autoComplete="organization" /></label>
+      <label>Seu cargo<input name="role" placeholder={corporate ? "RH, gestão de pessoas, diretoria…" : "Coordenação, direção, professor…"} /></label>
       <label>{peopleLabel}<input name="people" type="number" min={1} inputMode="numeric" /></label>
       <label>Telefone ou WhatsApp<input name="phone" type="tel" autoComplete="tel" /></label>
       {!corporate && <><label>Cidade<input name="city" autoComplete="address-level2" /></label><label>Estado (UF)<input name="state" maxLength={2} autoComplete="address-level1" /></label></>}

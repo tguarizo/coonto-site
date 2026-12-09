@@ -12,7 +12,7 @@ export async function POST(request: Request) {
     if (!kinds.includes(kind) || !name || !organization || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
       return Response.json({ error: "Dados incompletos" }, { status: 400 });
     if (text(body.website, 200)) return Response.json({ ok: true }, { status: 201 }); // armadilha para robôs
-    const line = kind === "empresa" ? "corporate" : "literatura";
+    const line = kind === "empresa" || text(body.line, 20) === "corporate" ? "corporate" : "literatura";
     const people = Number.parseInt(text(body.people, 9), 10);
     const id = crypto.randomUUID();
     await query(`INSERT INTO license_requests (id,line,kind,name,email,phone,organization,role,people,city,state,works,message)
