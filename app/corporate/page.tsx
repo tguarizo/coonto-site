@@ -23,6 +23,18 @@ export default function Corporate() {
         <figcaption><strong>Quem decide o que é normal?</strong><span>O Alienista, de Machado de Assis</span></figcaption></figure>
     </div></section>
 
+
+    <section className="cv-sec"><div className="cv-wrap">
+      <div className="cv-sec-head"><p className="cv-kicker">O que o mundo já faz</p><h2>As melhores escolas de liderança usam literatura e decisões.</h2>
+        <p className="cv-lead">Não é moda. É assim que algumas das instituições mais respeitadas do mundo formam líderes.</p></div>
+      <div className="cv-refs">
+        <article><strong>Harvard Business School</strong><span>EUA</span><p>Uma disciplina de MBA usa romances e contos, de Sófocles a Conrad, no lugar de estudos de caso para discutir o caráter do líder.</p></article>
+        <article><strong>Aspen Institute</strong><span>EUA</span><p>Executivos passam uma semana discutindo textos clássicos com um moderador. O seminário custa US$ 14.450 por pessoa.</p></article>
+        <article><strong>INSEAD</strong><span>França</span><p>Lançou cenários interativos para executivos que mudam conforme as decisões de cada participante.</p></article>
+        <article><strong>Wharton</strong><span>EUA</span><p>Um laboratório inteiro dedicado a ensinar com narrativa, jogo e simulação.</p></article>
+      </div>
+      <p className="cv-fine">Exemplos públicos de cada instituição. O Coonto não tem vínculo com elas.</p>
+    </div></section>
     <section className="cv-sec" id="como"><div className="cv-wrap">
       <div className="cv-sec-head"><p className="cv-kicker">Como funciona</p><h2>Ler, decidir e conversar.</h2>
         <p className="cv-lead">Ninguém é apontado. A história deixa o grupo falar de poder, regras e coragem sem falar de ninguém da sala.</p></div>
@@ -33,7 +45,18 @@ export default function Corporate() {
       </div>
     </div></section>
 
-    <section className="cv-sec cv-dark" id="exemplo"><div className="cv-wrap">
+
+    <section className="cv-sec cv-dark"><div className="cv-wrap">
+      <div className="cv-sec-head"><p className="cv-kicker">Por que funciona</p><h2>Quem decide, aprende. Quem conversa, muda.</h2>
+        <p className="cv-lead">Uma revisão de 65 estudos com mais de 6 mil adultos comparou quem aprendeu decidindo em simulações com quem aprendeu de outro jeito.</p></div>
+      <div className="cv-nums">
+        <div><b>+20%</b><span>de confiança para agir</span></div>
+        <div><b>+14%</b><span>de saber fazer na prática</span></div>
+        <div><b>+9%</b><span>de lembrança depois</span></div>
+      </div>
+      <p className="cv-fine">Sitzmann (2011), Personnel Psychology. O mesmo estudo mostra que o ganho só aparece quando a pessoa decide de verdade e o grupo conversa depois, que é exatamente o método do Coonto.</p>
+    </div></section>
+    <section className="cv-sec" id="exemplo"><div className="cv-wrap">
       <div className="cv-sec-head"><p className="cv-kicker">As obras</p><h2>Cada clássico abre uma conversa.</h2></div>
       <div className="cv-works">
         {obras.map(o => <article className={`cv-work${o.img ? "" : " cv-work-soon"}`} key={o.titulo}>
@@ -43,6 +66,24 @@ export default function Corporate() {
       </div>
     </div></section>
 
+
+    <section className="cv-sec"><div className="cv-wrap">
+      <div className="cv-sec-head"><p className="cv-kicker">Só o Coonto</p><h2>O método das grandes escolas, em português, para todos os níveis.</h2></div>
+      <div className="cv-uniq">
+        <div><b>Clássicos brasileiros</b><span>Machado de Assis, Júlia Lopes de Almeida e outros, em cenas com narração e vozes. Um catálogo que os fornecedores estrangeiros não têm.</span></div>
+        <div><b>O mapa do grupo</b><span>As decisões viram um retrato de como o seu grupo decide. Sem expor ninguém: só o desenho do grupo.</span></div>
+        <div><b>Para qualquer pessoa</b><span>Funciona para a diretoria e para a equipe da ponta: cenas curtas, voz e celular, sem exigir hábito de leitura.</span></div>
+        <div><b>Sem viagem, sem semana parada</b><span>Cerca de 40 minutos por pessoa e uma conversa on-line. O grupo não sai do trabalho.</span></div>
+      </div>
+      <table className="cv-compare"><thead><tr><th></th><th>Seminário de clássicos tradicional</th><th>Coonto Corporate</th></tr></thead><tbody>
+        <tr><td>Formato</td><td>Presencial, uma semana</td><td>On-line, cerca de 40 min por pessoa + 1 conversa</td></tr>
+        <tr><td>Grupo</td><td>15 a 20 executivos</td><td>De 8 líderes a uma organização inteira</td></tr>
+        <tr><td>Idioma e obras</td><td>Inglês, textos clássicos ocidentais</td><td>Português, clássicos brasileiros</td></tr>
+        <tr><td>O que fica</td><td>A experiência de quem foi</td><td>O mapa de decisões do grupo e o resumo da conversa</td></tr>
+        <tr><td>Investimento</td><td>US$ 14.450 por pessoa</td><td>Uma fração disso, por grupo</td></tr>
+      </tbody></table>
+      <p className="cv-fine">Referência: Aspen Executive Seminar 2027.</p>
+    </div></section>
     <section className="cv-sec"><div className="cv-wrap">
       <div className="cv-sec-head"><p className="cv-kicker">Para quem</p><h2>Empresas e serviço público.</h2></div>
       <div className="cv-plans">
