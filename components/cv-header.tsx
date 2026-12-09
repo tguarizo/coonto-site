@@ -11,13 +11,17 @@ const links = [
 
 export async function CvHeader({ atual = "", corporate = false }: { atual?: string; corporate?: boolean }) {
   const user = await getCurrentUser().catch(() => null);
-  const conta = user ? { href: "/ambientes", label: "Minha área" } : { href: "/login?return_to=%2Fambientes", label: "Entrar" };
+  let conta = user ? { href: "/ambientes", label: "Minha área" } : { href: "/login?return_to=%2Fambientes", label: "Entrar" };
   const nav = corporate
-    ? [{ href: "/corporate#como", label: "Como funciona" }, { href: "/corporate#exemplo", label: "Exemplo" }, { href: "/corporate#proposta", label: "Proposta" }]
+    ? [{ href: "#como", label: "Como funciona" }, { href: "#exemplo", label: "Exemplo" }, { href: "#proposta", label: "Proposta" }]
     : links;
-  const outro = corporate ? { href: "/", label: "Coonto para leitura" } : { href: "/corporate", label: "Para empresas" };
+  const corpDomain = process.env.CORPORATE_DOMAIN, mainDomain = process.env.DOMAIN;
+  const outro = corporate
+    ? { href: mainDomain ? `https://${mainDomain}/` : "/", label: "Coonto para leitura" }
+    : { href: corpDomain ? `https://${corpDomain}/` : "/corporate", label: "Para empresas" };
+  if (corporate && mainDomain) conta.href = `https://${mainDomain}${conta.href}`;
   return <header className="cv-head"><div className="cv-wrap cv-head-in">
-    <Link className="cv-logo" href={corporate ? "/corporate" : "/"} aria-label="Coonto · início"><img src="/images/coonto-logo.png" alt="Coonto" /></Link>
+    <Link className="cv-logo" href="/" aria-label="Coonto · início"><img src="/images/coonto-logo.png" alt="Coonto" /></Link>
     {corporate && <span className="cv-corp-badge">CORPORATE</span>}
     <nav className="cv-nav" aria-label="Navegação principal">
       {nav.map(l => <a key={l.href} href={l.href} aria-current={atual === l.href ? "page" : undefined}>{l.label}</a>)}

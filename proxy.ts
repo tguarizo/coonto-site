@@ -1,15 +1,24 @@
 import { NextResponse, type NextRequest } from "next/server";
 
-// corporate.coonto.com mostra a página do Coonto Corporate na raiz; o resto do site é o mesmo.
-const corporateDomain = () => (process.env.CORPORATE_DOMAIN || "corporate.coonto.com").toLowerCase();
+// Dois endereços, um só sistema:
+// - corporate.coonto.com mostra a página do Coonto Corporate na raiz e só serve o que ela usa
+//   (player, imagens, vídeos, API). Qualquer outra página volta para o site principal.
+// - no site principal, /corporate leva ao endereço do Corporate (quando ele estiver configurado).
+const corporateDomain = () => (process.env.CORPORATE_DOMAIN || "").toLowerCase();
+const mainDomain = () => (process.env.DOMAIN || "").toLowerCase();
+const doCorporate = ["/corporate", "/ler", "/images", "/videos", "/api/propostas", "/api/leitura", "/_next", "/favicon"];
 
 export function proxy(request: NextRequest) {
   const host = (request.headers.get("x-forwarded-host") || request.headers.get("host") || "").split(":")[0].toLowerCase();
-  if (host === corporateDomain() && request.nextUrl.pathname === "/") {
-    const url = request.nextUrl.clone(); url.pathname = "/corporate";
-    return NextResponse.rewrite(url);
+  const path = request.nextUrl.pathname;
+  const corp = corporateDomain(), main = mainDomain();
+  if (corp && host === corp) {
+    if (path === "/") { const url = request.nextUrl.clone(); url.pathname = "/corporate"; return NextResponse.rewrite(url); }
+    if (doCorporate.some(p => path === p || path.startsWith(p + "/") || path.startsWith(p + "."))) return NextResponse.next();
+    if (main) return NextResponse.redirect(`https://${main}${path}${request.nextUrl.search}`, 307);
   }
+  if (corp && main && host === main && path === "/corporate") return NextResponse.redirect(`https://${corp}/`, 307);
   return NextResponse.next();
 }
 
-export const config = { matcher: ["/"] };
+export const config = { matcher: ["/((?!_next/static|_next/image).*)"] };
