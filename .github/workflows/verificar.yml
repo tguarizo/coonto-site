@@ -7,7 +7,7 @@ jobs:
     steps:
       - run: |
           for h in novo.coonto.com corporate.coonto.com coonto.com; do
-            echo "== $h"; dig +short A $h; dig +short CNAME $h
+            echo "== $h"; dig +short A $h; ns=$(dig +short NS coonto.com | head -1); echo "NS $ns"; echo "autoritativo: $(dig +short A $h @$ns)"; echo "google: $(dig +short A $h @8.8.8.8)"; dig A $h @8.8.8.8 | grep -E "status:"
             curl -sS -o /dev/null -m 20 -w "HTTP %{http_code} -> %{redirect_url}\n" http://$h/ || echo "HTTP sem resposta"
             curl -sS -o /dev/null -m 20 -w "HTTPS %{http_code} · certificado verificado: %{ssl_verify_result}\n" https://$h/ || echo "HTTPS sem resposta"
           done
