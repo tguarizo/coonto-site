@@ -1,0 +1,78 @@
+name: coonto.com passa a abrir o site novo (e o antigo é desligado)
+
+# Autorizado pelo Tony em 10/12/2026. Uma vez só.
+# 1. Guarda cópia do Caddyfile e do .env do site novo.
+# 2. Tira do Caddyfile: o coonto.com estático antigo (/opt/coonto/prod), o bloco do site
+#    antigo (dev.coonto.com e crm.dev.coonto.com) e o bloco gerenciado com o nome antigo
+#    do site novo (novo.coonto.com), que o instalador recria com o nome coonto.com.
+# 3. Site novo: DOMAIN=coonto.com e novo.coonto.com redireciona para coonto.com.
+# 4. Reinstala o site novo. Se falhar, volta tudo como estava.
+# 5. Para (sem apagar) o site antigo.
+on:
+  workflow_dispatch:
+
+jobs:
+  trocar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Servidor
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SERVER_USER: ${{ secrets.SERVER_USER }}
+          SERVER_HOST: ${{ secrets.SERVER_HOST }}
+        run: |
+          mkdir -p ~/.ssh && echo "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/id_rsa && chmod 600 ~/.ssh/id_rsa
+          ssh-keyscan -H "$SERVER_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+          ssh -o StrictHostKeyChecking=no ${SERVER_USER}@${SERVER_HOST} 'sudo bash -s' <<'EOS'
+          set -euo pipefail
+          CF=$(docker inspect caddy_global --format '{{range .Mounts}}{{if eq .Destination "/etc/caddy/Caddyfile"}}{{.Source}}{{end}}{{end}}')
+          [ -f "$CF" ] || { echo "Caddyfile não encontrado"; exit 1; }
+          ST=$(date +%Y%m%d-%H%M%S); BK=/opt/coonto/backups-troca-$ST; mkdir -p $BK
+          cp -a "$CF" $BK/Caddyfile; cp -a /opt/coonto/novo/.env $BK/novo.env
+          echo "cópias de segurança em $BK"
+
+          python3 - "$CF" <<'PY'
+          import sys,re
+          p=sys.argv[1]; L=open(p).read().split('\n'); out=[]; i=0
+          def skip_block(i):
+              d=0
+              while i<len(L):
+                  d+=L[i].count('{')-L[i].count('}'); i+=1
+                  if d<=0: return i
+              return i
+          while i<len(L):
+              s=L[i].strip()
+              if s=='coonto.com {': i=skip_block(i); continue
+              m=re.match(r'# BEGIN COONTO MANAGED BLOCK (dev\.coonto\.com|novo\.coonto\.com)$',s)
+              if m:
+                  end='# END COONTO MANAGED BLOCK '+m.group(1)
+                  while i<len(L) and L[i].strip()!=end: i+=1
+                  i+=1; continue
+              out.append(L[i]); i+=1
+          open(p,'w').write('\n'.join(out))
+          PY
+          echo "== Caddyfile depois da limpeza (endereços)"; grep -E '^[a-z0-9.-]+\.[a-z]+( |,|\{)' "$CF" | grep -i coonto || true
+
+          cd /opt/coonto/novo
+          sed -i '/^DOMAIN=/d;/^REDIRECT_DOMAINS=/d' .env
+          printf 'DOMAIN=coonto.com\nREDIRECT_DOMAINS=novo.coonto.com\n' >> .env
+          grep -E '^(DOMAIN|CRM_DOMAIN|CORPORATE_DOMAIN|REDIRECT_DOMAINS)=' .env
+
+          if bash ./coonto.sh update > /tmp/troca.log 2>&1; then
+            tail -6 /tmp/troca.log
+          else
+            echo "!! instalação falhou; voltando como estava"; tail -25 /tmp/troca.log
+            cp -a $BK/novo.env /opt/coonto/novo/.env; cp -a $BK/Caddyfile "$CF"
+            docker exec caddy_global caddy reload --config /etc/caddy/Caddyfile || true
+            bash ./coonto.sh update > /tmp/volta.log 2>&1 || tail -15 /tmp/volta.log
+            exit 1
+          fi
+
+          echo; echo "== conferência"
+          for u in https://coonto.com/api/health https://coonto.com/ https://corporate.coonto.com/; do curl -sS -o /dev/null -m 20 -w "$u %{http_code}\n" "$u" || echo "$u sem resposta"; done
+          curl -sS -o /dev/null -m 20 -w "https://novo.coonto.com/ %{http_code} -> %{redirect_url}\n" https://novo.coonto.com/ || true
+
+          echo; echo "== desligando o site antigo (dev.coonto.com), sem apagar dados"
+          cd /opt/coonto/dev && COMPOSE_PROJECT_NAME=coonto-dev docker compose stop && echo "site antigo parado"
+          docker ps --format '{{.Names}}' | grep -E '^coonto-' || true
+          EOS

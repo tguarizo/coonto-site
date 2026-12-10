@@ -1,4 +1,4 @@
-name: Deploy do site novo (ambiente de teste)
+name: Deploy do site (coonto.com)
 
 # Só roda manualmente. Instala o site novo numa pasta própria da mesma VPS
 # (/opt/coonto/novo), com .env, banco e porta próprios: o coonto.com atual não é tocado.
@@ -9,7 +9,7 @@ on:
 
 jobs:
   deploy:
-    name: Deploy para novo.coonto.com (teste)
+    name: Deploy para coonto.com
     runs-on: ubuntu-latest
 
     steps:

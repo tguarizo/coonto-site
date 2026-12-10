@@ -107,7 +107,11 @@ configure_caddy(){
     fail "Os marcadores do Coonto no Caddyfile estão incompletos. O arquivo original foi preservado."
   fi
 
-  if grep -F "$DOMAIN" "$candidate" >/dev/null || grep -F "$CRM_DOMAIN" "$candidate" >/dev/null || { [[ -n "${CORPORATE_DOMAIN:-}" ]] && grep -F "$CORPORATE_DOMAIN" "$candidate" >/dev/null; }; then
+  # Procura o endereço exato (coonto.com não pode casar com www.coonto.com nem com coonto.com.br).
+  host_in(){ local re; re="$(printf '%s' "$1" | sed 's/[.]/\\./g')"; grep -E "(^|[[:space:],])${re}([[:space:],{]|$)" "$2" >/dev/null; }
+  local h conflict=0
+  for h in "$DOMAIN" "$CRM_DOMAIN" ${CORPORATE_DOMAIN:-} ${REDIRECT_DOMAINS//,/ }; do [[ -n "$h" ]] && host_in "$h" "$candidate" && conflict=1; done
+  if [[ "$conflict" == "1" ]]; then
     rm -f "$candidate"
     fail "O domínio ${DOMAIN} já aparece fora do bloco gerenciado do Coonto. O Caddyfile não foi modificado."
   fi
@@ -128,6 +132,11 @@ configure_caddy(){
     if [[ -n "${CORPORATE_DOMAIN:-}" ]]; then
       printf '\n%s {\n\tencode zstd gzip\n\treverse_proxy %s:%s\n}\n' "$CORPORATE_DOMAIN" "$app_host" "$app_port"
     fi
+    # Endereços antigos que só levam ao domínio principal (ex.: REDIRECT_DOMAINS=novo.coonto.com)
+    local r
+    for r in ${REDIRECT_DOMAINS//,/ }; do
+      [[ "$r" =~ ^[A-Za-z0-9.-]+$ ]] && printf '\n%s {\n\tredir https://%s{uri} permanent\n}\n' "$r" "$DOMAIN"
+    done
     printf '%s\n' "$end_marker"
   } >> "$candidate"
 
