@@ -18,10 +18,10 @@ jobs:
           mkdir -p ~/.ssh && echo "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/id_rsa && chmod 600 ~/.ssh/id_rsa
           ssh-keyscan -H "$SERVER_HOST" >> ~/.ssh/known_hosts 2>/dev/null
           ssh -o StrictHostKeyChecking=no ${SERVER_USER}@${SERVER_HOST} 'sudo bash -s' <<'EOS'
-          echo "== Caddy em uso"; systemctl is-active caddy 2>/dev/null; docker ps --format '{{.Names}} {{.Image}}' | grep -i caddy
-          echo; echo "== Caddyfile: linhas com coonto e marcadores, com contexto"
-          awk '/coonto/ || /BEGIN|END/ {for(i=NR;i<NR+8;i++) want[i]=1} want[NR]' /etc/caddy/Caddyfile | grep -v -i -E 'basicauth|password|hash' | head -150
-          echo; echo "== import/arquivos incluídos"; grep -n -E '^\s*import' /etc/caddy/Caddyfile
-          for d in /opt/coonto/*/; do echo; echo "== $d"; ls -a "$d" | head -15; grep -E '^(DOMAIN|CRM_DOMAIN|CORPORATE_DOMAIN|APP_PORT)=' "$d/.env" 2>/dev/null; done
-          echo; echo "== portas em uso"; ss -ltnp | grep -E ':(3[0-9]{3})\s' | awk '{print $4, $6}'
+          echo "== montagens do caddy_global"; docker inspect caddy_global --format '{{range .Mounts}}{{.Source}} -> {{.Destination}}{{"\n"}}{{end}}'
+          CF=$(docker inspect caddy_global --format '{{range .Mounts}}{{if eq .Destination "/etc/caddy/Caddyfile"}}{{.Source}}{{end}}{{end}}')
+          [ -z "$CF" ] && CF=$(docker inspect caddy_global --format '{{range .Mounts}}{{if eq .Destination "/etc/caddy"}}{{.Source}}{{end}}{{end}}')/Caddyfile
+          echo "Caddyfile no servidor: $CF"
+          echo; echo "== blocos com coonto (sem segredos)"
+          docker exec caddy_global cat /etc/caddy/Caddyfile | awk 'BEGIN{d=0;p=0} { if(d==0 && ($0 ~ /coonto/ || $0 ~ /^# (BEGIN|END)/)) p=1; if(p) print; n=gsub(/\{/,"{"); m=gsub(/\}/,"}"); d+=n-m; if(d==0 && p && $0 !~ /coonto/) p=0 }' | grep -v -i -E 'basicauth|password|hash' | head -200
           EOS
