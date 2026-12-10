@@ -1,11 +1,28 @@
 __DOMAIN__ {
 	encode zstd gzip
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
 	reverse_proxy __APP_HOST__:__APP_PORT__
 }
 
 __CRM_DOMAIN__ {
 	encode zstd gzip
-	@admin path /backoffice* /login /api/auth/* /_next/* /images/coonto-logo.png /favicon*
+	# CRM: só a equipe. Não aparece em buscadores, não abre dentro de outro site, não guarda cache.
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Content-Security-Policy "frame-ancestors 'none'"
+		Referrer-Policy "no-referrer"
+		X-Robots-Tag "noindex, nofollow"
+		Cache-Control "no-store"
+		-Server
+	}
+	@admin path /backoffice* /login /api/auth/* /_next/* /images/coonto-logo.png /images/coonto-logo-escuro.png /favicon*
 	handle @admin {
 		reverse_proxy __APP_HOST__:__APP_PORT__
 	}

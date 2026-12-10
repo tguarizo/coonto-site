@@ -25,6 +25,13 @@ export async function POST(request:Request) {
   const deviceLabel=/iPhone|Android/i.test(userAgent)?'Celular':/iPad|Tablet/i.test(userAgent)?'Tablet':'Computador';
   const jar=await cookies();
   const admins=String(process.env.ADMIN_EMAILS||'').split(',').map(v=>v.trim().toLowerCase()).filter(Boolean);
+  // Segurança do CRM: no modo de validação (código fixo, só para testes) nenhuma conta de
+  // administrador entra nem é promovida. Administrador só entra com código enviado por e-mail.
+  const validationMode=process.env.AUTH_MODE==='validation';
+  if(validationMode){
+    const adm=await query<{role:string}>(contact.channel==='email'?'SELECT role FROM users WHERE email=$1':'SELECT role FROM users WHERE phone=$1',[contact.value]);
+    if(adm.rows[0]?.role==='admin'||admins.includes(contact.value)||contact.value==='master@coonto.com')return Response.json({error:'Esta conta só entra com o código enviado por e-mail.'},{status:403});
+  }
   const checked=await consumeLoginCode(contact.key,hashLoginCode(contact.key,code),async client=>{
     // Same transaction and contact lock as code consumption: no orphan accounts
     // and no consumed code when the first-access name still needs to be supplied.
@@ -40,10 +47,12 @@ export async function POST(request:Request) {
     // SMS alone cannot claim an account authorized through somebody else's email.
     if(contact.channel==='email'){
       // Never let the legacy recurring allowlist resurrect this temporary account.
-      if(contact.value!=='master@coonto.com'&&admins.includes(contact.value))await client.query("UPDATE users SET role='admin' WHERE id=$1",[userId]);
+      if(!validationMode&&contact.value!=='master@coonto.com'&&admins.includes(contact.value))await client.query("UPDATE users SET role='admin' WHERE id=$1",[userId]);
       await activateInitialAdministrator(client,userId,contact.value,process.env.COONTO_BOOTSTRAP_MASTER_EMAIL||'',process.env.AUTH_MODE||'');
     }
-    await client.query("INSERT INTO sessions(token_hash,user_id,expires_at) VALUES($1,$2,NOW()+INTERVAL '30 days')",[hashToken(token),userId]);
+    // Sessão de administrador dura 12 horas; a dos demais, 30 dias.
+    const role=(await client.query<{role:string}>('SELECT role FROM users WHERE id=$1',[userId])).rows[0]?.role;
+    await client.query(`INSERT INTO sessions(token_hash,user_id,expires_at) VALUES($1,$2,NOW()+INTERVAL '${role==='admin'?'12 hours':'30 days'}')`,[hashToken(token),userId]);
     const deviceHash=hashToken(deviceToken);
     const knownDevice=await client.query("SELECT id FROM auth_devices WHERE user_id=$1 AND token_hash=$2 AND revoked_at IS NULL LIMIT 1",[userId,deviceHash]);
     if(knownDevice.rows[0]){

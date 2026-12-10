@@ -1,6 +1,8 @@
 import { CvHeader } from "@/components/cv-header";
 import { CvFooter } from "@/components/cv-footer";
 import { licencas, passeFimTexto, lerHref } from "@/lib/site";
+import { listPlans, priceText, sellable, untilText } from "@/lib/plans";
+import { paymentProvider } from "@/lib/payments";
 
 export const metadata = { title: "Licenças do Coonto — Anual e Passe Vestibular" };
 export const dynamic = "force-dynamic";
@@ -9,7 +11,18 @@ function Preco({ valor, sufixo }: { valor: string; sufixo: string }) {
   return valor ? <div className="cv-price">{valor} <small>{sufixo}</small></div> : <div className="cv-price">Grátis <small>nesta fase de lançamento</small></div>;
 }
 
-export default function Licencas() {
+function Comprar({ plano, vende, cls }: { plano: string; vende: boolean; cls: string }) {
+  if (!vende) return <a className={`cv-btn ${cls}`} href={lerHref("alienista")}>Começar agora</a>;
+  return <form method="post" action="/api/pagamento/criar"><input type="hidden" name="plano" value={plano} /><button className={`cv-btn ${cls}`} type="submit">Comprar</button></form>;
+}
+
+export default async function Licencas({ searchParams }: { searchParams: Promise<{ venda?: string }> }) {
+  const { venda } = await searchParams;
+  const plans = await listPlans(), pay = !!paymentProvider();
+  const anual = plans.find(p => p.id === "anual"), passe = plans.find(p => p.id === "passe");
+  const vAnual = pay && !!anual && sellable(anual), vPasse = pay && !!passe && sellable(passe);
+  const precoAnual = vAnual ? priceText(anual) : licencas.anualPreco, precoPasse = vPasse ? priceText(passe) : licencas.passePreco;
+  const ate = passe?.access_until ? untilText(passe) : passeFimTexto();
   return <main className="cv cv-claro">
     <CvHeader atual="/licencas" />
     <section className="cv-sec cv-dark"><div className="cv-wrap">
@@ -17,15 +30,17 @@ export default function Licencas() {
         <p className="cv-lead">Tudo o que está no site pode ser usado, sem restrição de obra. A diferença é só até quando.</p></div>
     </div></section>
     <section className="cv-sec"><div className="cv-wrap">
+      {venda === "erro" && <p className="cv-lead" role="alert">Não foi possível abrir o pagamento agora. Tente de novo em alguns minutos.</p>}
+      {venda === "indisponivel" && <p className="cv-lead" role="alert">Esta licença ainda não está à venda.</p>}
       <div className="cv-plans">
         <div className="cv-plan"><span className="cv-plan-tag" style={{ background: "#eaf0ff", color: "#2454ff" }}>Anual</span><h3>12 meses de Coonto</h3>
-          <Preco valor={licencas.anualPreco} sufixo="por ano" />
+          <Preco valor={precoAnual} sufixo="por ano" />
           <ul className="cv-list"><li>Todas as obras do site</li><li>Obras novas entram sem custo extra</li><li>Celular, tablet e computador</li></ul>
-          <a className="cv-btn cv-btn-blue" href={lerHref("alienista")}>Começar agora</a></div>
+          <Comprar plano="anual" vende={vAnual} cls="cv-btn-blue" /></div>
         <div className="cv-plan cv-plan-hl"><span className="cv-plan-tag">Passe Vestibular</span><h3>Até a última prova</h3>
-          <Preco valor={licencas.passePreco} sufixo="até a última prova" />
-          <ul className="cv-list"><li>Todas as obras do site</li><li>Um passe só para todos os vestibulares</li><li>Vale {passeFimTexto()}, seja qual for o dia da compra</li></ul>
-          <a className="cv-btn cv-btn-main" href={lerHref("alienista")}>Começar agora</a></div>
+          <Preco valor={precoPasse} sufixo="até a última prova" />
+          <ul className="cv-list"><li>Todas as obras do site</li><li>Um passe só para todos os vestibulares</li><li>Vale {ate}, seja qual for o dia da compra</li></ul>
+          <Comprar plano="passe" vende={vPasse} cls="cv-btn-main" /></div>
       </div>
     </div></section>
     <section className="cv-sec cv-dark"><div className="cv-wrap cv-split">
