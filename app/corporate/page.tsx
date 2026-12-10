@@ -18,7 +18,7 @@ export default function Corporate() {
       <div><p className="cv-kicker">Coonto Corporate · para líderes</p><h1>Os clássicos já viveram <em>o seu dilema.</em></h1>
         <p className="cv-lead" style={{ marginTop: 24 }}>Seus líderes vivem uma obra clássica, decidem no lugar dos personagens e depois discutem, em grupo, o que essas escolhas dizem sobre o trabalho de vocês. Para empresas e para o serviço público. Tudo on-line.</p>
         <div className="cv-actions"><a className="cv-btn cv-btn-main" href="#proposta">Solicitar proposta</a><a className="cv-btn cv-btn-line" href={lerHref("lideranca")}>Experimentar O Alienista</a></div>
-        <p className="cv-note">Uma obra, cerca de 40 minutos por pessoa e uma conversa em grupo.</p></div>
+        <p className="cv-note">Uma obra, cerca de 15 minutos por pessoa e uma conversa em grupo.</p></div>
       <figure className="cv-hero-art"><img src="/ler/img/alienista/u_s21.jpg" alt="O doutor Bacamarte diante da vila de Itaguaí" />
         <figcaption><strong>Quem decide o que é normal?</strong><span>O Alienista, de Machado de Assis</span></figcaption></figure>
     </div></section>
@@ -73,10 +73,10 @@ export default function Corporate() {
         <div><b>Clássicos brasileiros</b><span>Machado de Assis, Júlia Lopes de Almeida e outros, em cenas com narração e vozes. Um catálogo que os fornecedores estrangeiros não têm.</span></div>
         <div><b>O mapa do grupo</b><span>As decisões viram um retrato de como o seu grupo decide. Sem expor ninguém: só o desenho do grupo.</span></div>
         <div><b>Para qualquer pessoa</b><span>Funciona para a diretoria e para a equipe da ponta: cenas curtas, voz e celular, sem exigir hábito de leitura.</span></div>
-        <div><b>Sem viagem, sem semana parada</b><span>Cerca de 40 minutos por pessoa e uma conversa on-line. O grupo não sai do trabalho.</span></div>
+        <div><b>Sem viagem, sem semana parada</b><span>Cerca de 15 minutos por pessoa e uma conversa on-line. O grupo não sai do trabalho.</span></div>
       </div>
       <table className="cv-compare"><thead><tr><th></th><th>Seminário de clássicos tradicional</th><th>Coonto Corporate</th></tr></thead><tbody>
-        <tr><td>Formato</td><td>Presencial, uma semana</td><td>On-line, cerca de 40 min por pessoa + 1 conversa</td></tr>
+        <tr><td>Formato</td><td>Presencial, uma semana</td><td>On-line, cerca de 15 min por pessoa + 1 conversa</td></tr>
         <tr><td>Grupo</td><td>15 a 20 executivos</td><td>De 8 líderes a uma organização inteira</td></tr>
         <tr><td>Idioma e obras</td><td>Inglês, textos clássicos ocidentais</td><td>Português, clássicos brasileiros</td></tr>
         <tr><td>O que fica</td><td>A experiência de quem foi</td><td>O mapa de decisões do grupo e o resumo da conversa</td></tr>
