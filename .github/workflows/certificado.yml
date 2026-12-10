@@ -1,0 +1,23 @@
+name: Pedir de novo os certificados (HTTPS) ao Caddy
+
+# Recarrega o Caddy à força para ele tentar já o certificado de endereços recém-criados no DNS
+# (ex.: crm.coonto.com), em vez de esperar a próxima tentativa automática.
+on:
+  workflow_dispatch:
+
+jobs:
+  cert:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Servidor
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SERVER_USER: ${{ secrets.SERVER_USER }}
+          SERVER_HOST: ${{ secrets.SERVER_HOST }}
+        run: |
+          mkdir -p ~/.ssh && echo "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/id_rsa && chmod 600 ~/.ssh/id_rsa
+          ssh-keyscan -H "$SERVER_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+          ssh -o StrictHostKeyChecking=no ${SERVER_USER}@${SERVER_HOST} 'sudo docker exec caddy_global caddy reload --config /etc/caddy/Caddyfile --force </dev/null; sleep 75; sudo docker logs --since 3m caddy_global 2>&1 | grep -i "crm.coonto.com" | tail -8'
+      - name: Conferir de fora
+        run: |
+          for u in https://crm.coonto.com/login https://coonto.com/api/health https://corporate.coonto.com/; do curl -sS -o /dev/null -m 20 -w "$u %{http_code}\n" "$u" || echo "$u sem resposta"; done

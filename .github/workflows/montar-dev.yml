@@ -1,0 +1,52 @@
+name: Montar o ambiente de testes (dev.coonto.com)
+
+# Tony (10/12/2026): "o dev sempre será o ambiente oficial de testes".
+# Substitui o site antigo de /opt/coonto/dev pelo site novo, com banco próprio e vazio:
+#   dev.coonto.com (Literatura) · corporate.dev.coonto.com (Corporate) · crm.dev.coonto.com (CRM)
+# Antes: cópia do banco antigo (dados de simulação) e da pasta antiga, em /opt/coonto/arquivo-dev-antigo-*.
+on:
+  workflow_dispatch:
+
+jobs:
+  montar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Enviar o código e montar
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SERVER_USER: ${{ secrets.SERVER_USER }}
+          SERVER_HOST: ${{ secrets.SERVER_HOST }}
+        run: |
+          mkdir -p ~/.ssh && echo "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/id_rsa && chmod 600 ~/.ssh/id_rsa
+          ssh-keyscan -H "$SERVER_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+          mkdir -p /tmp/kit && rsync -a --exclude='.git' --exclude='.github' ./ /tmp/kit/
+          tar -C /tmp -czf /tmp/coonto-kit.tar.gz kit
+          scp -o StrictHostKeyChecking=no /tmp/coonto-kit.tar.gz ${SERVER_USER}@${SERVER_HOST}:/tmp/coonto-kit-dev.tar.gz
+          cat > /tmp/remoto.sh <<'EOS'
+          set -euo pipefail
+          ST=$(date +%Y%m%d-%H%M%S); ARQ=/opt/coonto/arquivo-dev-antigo-$ST; mkdir -p $ARQ
+          if docker ps -a --format '{{.Names}}' | grep -qx coonto-dev-db-1; then
+            docker start coonto-dev-db-1 </dev/null >/dev/null; sleep 5
+            U=$(grep -E '^POSTGRES_USER=' /opt/coonto/dev/.env | cut -d= -f2-); N=$(grep -E '^POSTGRES_DB=' /opt/coonto/dev/.env | cut -d= -f2-)
+            docker exec coonto-dev-db-1 pg_dump -U "$U" "$N" </dev/null | gzip > $ARQ/banco-antigo.sql.gz && echo "banco antigo guardado ($(du -h $ARQ/banco-antigo.sql.gz | cut -f1))"
+          fi
+          (cd /opt/coonto/dev && COMPOSE_PROJECT_NAME=coonto-dev docker compose down </dev/null) || true
+          docker volume rm coonto-dev_coonto_postgres </dev/null 2>/dev/null && echo "banco antigo de simulação removido" || true
+          mv /opt/coonto/dev $ARQ/pasta && echo "pasta antiga em $ARQ/pasta"
+          mkdir -p /opt/coonto/dev && tar -xzf /tmp/coonto-kit-dev.tar.gz -C /opt/coonto/dev --strip-components=1 && rm -f /tmp/coonto-kit-dev.tar.gz
+          cd /opt/coonto/dev
+          # .env do teste: parte do .env do site principal, com endereços, porta, banco e segredo próprios
+          grep -v -E '^(DOMAIN|CRM_DOMAIN|CORPORATE_DOMAIN|REDIRECT_DOMAINS|APP_PORT|POSTGRES_PASSWORD|AUTH_SECRET|PAYMENT_PROVIDER|MERCADOPAGO_[A-Z_]*)=' /opt/coonto/novo/.env > .env
+          printf 'DOMAIN=dev.coonto.com\nCRM_DOMAIN=crm.dev.coonto.com\nCORPORATE_DOMAIN=corporate.dev.coonto.com\nAPP_PORT=3100\nPOSTGRES_PASSWORD=%s\nAUTH_SECRET=%s\n' "$(openssl rand -hex 24)" "$(openssl rand -hex 48)" >> .env
+          chmod 600 .env
+          grep -E '^(DOMAIN|CRM_DOMAIN|CORPORATE_DOMAIN|APP_PORT|AUTH_MODE)=' .env
+          if bash ./coonto.sh install </dev/null > /tmp/dev.log 2>&1; then grep -E 'Coonto\]' /tmp/dev.log | tail -4
+          else echo "!! a montagem falhou"; tail -30 /tmp/dev.log; exit 1; fi
+          docker ps --format '{{.Names}}' | grep -E '^coonto-'
+          EOS
+          scp -o StrictHostKeyChecking=no /tmp/remoto.sh ${SERVER_USER}@${SERVER_HOST}:/tmp/coonto-montar-dev.sh
+          ssh -o StrictHostKeyChecking=no ${SERVER_USER}@${SERVER_HOST} 'sudo bash /tmp/coonto-montar-dev.sh; r=$?; rm -f /tmp/coonto-montar-dev.sh; exit $r'
+      - name: Conferir de fora
+        run: |
+          for u in https://dev.coonto.com/api/health https://coonto.com/api/health https://corporate.coonto.com/; do curl -sS -o /dev/null -m 20 -w "$u %{http_code}\n" "$u" || echo "$u sem resposta"; done

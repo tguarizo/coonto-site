@@ -1,0 +1,49 @@
+name: Deploy no ambiente de testes (dev.coonto.com)
+
+# Só roda manualmente. Instala o site novo numa pasta própria da mesma VPS
+# (/opt/coonto/novo), com .env, banco e porta próprios: o coonto.com atual não é tocado.
+# Antes da primeira vez: no servidor, criar a pasta e rodar `sudo ./coonto.sh configure`
+# com DOMAIN=novo.coonto.com e uma APP_PORT livre.
+on:
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    name: Deploy para dev.coonto.com (testes)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup SSH Key
+        if: env.SSH_PRIVATE_KEY != ''
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SERVER_HOST: ${{ secrets.SERVER_HOST }}
+        run: |
+          mkdir -p ~/.ssh
+          echo "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/id_rsa
+          chmod 600 ~/.ssh/id_rsa
+          ssh-keyscan -H "$SERVER_HOST" >> ~/.ssh/known_hosts
+
+      - name: Package and Deploy
+        if: env.SSH_PRIVATE_KEY != ''
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SERVER_USER: ${{ secrets.SERVER_USER }}
+          SERVER_HOST: ${{ secrets.SERVER_HOST }}
+          DEPLOY_PATH: /opt/coonto/dev
+        run: |
+          mkdir -p /tmp/coonto-deployment-kit
+          rsync -a --exclude='.git' --exclude='.github' ./ /tmp/coonto-deployment-kit/
+          cd /tmp && tar -czf Coonto_Kit_dev.tar.gz coonto-deployment-kit
+          scp -o StrictHostKeyChecking=no /tmp/Coonto_Kit_dev.tar.gz ${SERVER_USER}@${SERVER_HOST}:/tmp/Coonto_Kit_dev.tar.gz
+          ssh -o StrictHostKeyChecking=no ${SERVER_USER}@${SERVER_HOST} "sudo mkdir -p ${DEPLOY_PATH} && sudo tar -xzf /tmp/Coonto_Kit_dev.tar.gz -C ${DEPLOY_PATH} --strip-components=1 && rm /tmp/Coonto_Kit_dev.tar.gz && cd ${DEPLOY_PATH} && sudo bash ./coonto.sh install"
+
+      - name: Notify configuration needed
+        if: env.SSH_PRIVATE_KEY == ''
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+        run: |
+          echo "::warning ::SSH_PRIVATE_KEY secret não configurado no GitHub. O deploy automático será habilitado assim que os Secrets do repositório forem preenchidos."

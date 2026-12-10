@@ -1,4 +1,4 @@
-name: Deploy do site (coonto.com)
+name: Deploy do site principal (coonto.com) — depois de testar no dev
 
 # Só roda manualmente. Instala o site novo numa pasta própria da mesma VPS
 # (/opt/coonto/novo), com .env, banco e porta próprios: o coonto.com atual não é tocado.
