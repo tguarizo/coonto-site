@@ -1,0 +1,32 @@
+name: Ver DNS e erro de certificado de um endereço (somente leitura)
+
+on:
+  workflow_dispatch:
+    inputs:
+      host:
+        description: Endereço
+        required: true
+        default: corporate.dev.coonto.com
+
+jobs:
+  ver:
+    runs-on: ubuntu-latest
+    steps:
+      - name: DNS
+        env:
+          H: ${{ github.event.inputs.host }}
+        run: |
+          for r in 8.8.8.8 1.1.1.1 9.9.9.9; do echo "$r A: $(dig +short A $H @$r | tr '\n' ' ') AAAA: $(dig +short AAAA $H @$r | tr '\n' ' ') CNAME: $(dig +short CNAME $H @$r)"; done
+          echo "NS de coonto.com: $(dig +short NS coonto.com | tr '\n' ' ')"
+          for ns in $(dig +short NS coonto.com); do echo "autoritativo $ns: A=$(dig +short A $H @$ns | tr '\n' ' ') AAAA=$(dig +short AAAA $H @$ns | tr '\n' ' ')"; done
+          echo "CAA: $(dig +short CAA coonto.com) / $(dig +short CAA dev.coonto.com)"
+      - name: Erro no Caddy
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SERVER_USER: ${{ secrets.SERVER_USER }}
+          SERVER_HOST: ${{ secrets.SERVER_HOST }}
+          H: ${{ github.event.inputs.host }}
+        run: |
+          mkdir -p ~/.ssh && echo "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/id_rsa && chmod 600 ~/.ssh/id_rsa
+          ssh-keyscan -H "$SERVER_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+          ssh -o StrictHostKeyChecking=no ${SERVER_USER}@${SERVER_HOST} "sudo docker logs --since 20m caddy_global 2>&1 | grep -F '$H' | grep -i -E 'error|fail' | grep -o '\"detail\":\"[^\"]*\"\\|\"problem\":{[^}]*}\\|\"error\":\"[^\"]*\"' | sort | uniq -c | tail -6"
