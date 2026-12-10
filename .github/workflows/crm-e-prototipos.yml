@@ -1,0 +1,40 @@
+name: CRM em crm.coonto.com e parar protótipos antigos do Corporate
+
+# Autorizado pelo Tony em 10/12/2026.
+# 1. Para (sem apagar) corporate-alpha e corporate-dev.
+# 2. CRM passa de crm.novo.coonto.com para crm.coonto.com (o DNS de crm.coonto.com é criado à parte).
+on:
+  workflow_dispatch:
+
+jobs:
+  executar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Servidor
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SERVER_USER: ${{ secrets.SERVER_USER }}
+          SERVER_HOST: ${{ secrets.SERVER_HOST }}
+        run: |
+          mkdir -p ~/.ssh && echo "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/id_rsa && chmod 600 ~/.ssh/id_rsa
+          ssh-keyscan -H "$SERVER_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+          cat > /tmp/remoto.sh <<'EOS'
+          set -euo pipefail
+          echo "== parando protótipos antigos do Corporate"
+          docker stop coonto-corporate-alpha </dev/null || true
+          (cd /opt/coonto/corporate-dev && COMPOSE_PROJECT_NAME=coonto-corporate-dev docker compose stop </dev/null) || docker stop coonto-corporate-dev-app-1 coonto-corporate-dev-db-1 </dev/null || true
+          echo "== CRM em crm.coonto.com"
+          cd /opt/coonto/novo
+          b=".env.bak-$(date +%Y%m%d-%H%M%S)"; cp -p .env "$b"; echo "cópia: /opt/coonto/novo/$b"
+          sed -i '/^CRM_DOMAIN=/d' .env; echo 'CRM_DOMAIN=crm.coonto.com' >> .env
+          grep -E '^(DOMAIN|CRM_DOMAIN|CORPORATE_DOMAIN|REDIRECT_DOMAINS)=' .env
+          if bash ./coonto.sh update </dev/null > /tmp/crm.log 2>&1; then grep -E 'Coonto\]' /tmp/crm.log | tail -3
+          else echo "!! falhou; voltando"; tail -20 /tmp/crm.log; cp -p "$b" .env; bash ./coonto.sh update </dev/null >/tmp/volta.log 2>&1 || tail -10 /tmp/volta.log; exit 1; fi
+          echo "== contêineres coonto ativos"; docker ps --format '{{.Names}}' | grep -E '^coonto-' || true
+          EOS
+          scp -o StrictHostKeyChecking=no /tmp/remoto.sh ${SERVER_USER}@${SERVER_HOST}:/tmp/coonto-remoto.sh
+          ssh -o StrictHostKeyChecking=no ${SERVER_USER}@${SERVER_HOST} 'sudo bash /tmp/coonto-remoto.sh; r=$?; rm -f /tmp/coonto-remoto.sh; exit $r'
+      - name: Conferir de fora
+        run: |
+          for u in https://coonto.com/api/health https://corporate.coonto.com/; do curl -sS -o /dev/null -m 20 -w "$u %{http_code}\n" "$u" || echo "$u sem resposta"; done
+          echo "crm.coonto.com DNS: $(dig +short A crm.coonto.com @8.8.8.8)"
