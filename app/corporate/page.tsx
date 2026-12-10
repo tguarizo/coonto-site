@@ -92,6 +92,23 @@ export default function Corporate() {
       </div>
     </div></section>
 
+    <section className="cv-sec" id="formatos"><div className="cv-wrap">
+      <div className="cv-sec-head"><p className="cv-kicker">Formatos</p><h2>Três jeitos de começar. Todos ajustáveis.</h2>
+        <p className="cv-lead">São modelos sugeridos. O número de pessoas, as obras, a duração e o formato da conversa são combinados com a sua organização.</p></div>
+      <div className="cv-plans cv-plans-3">
+        <div className="cv-plan"><span className="cv-plan-tag">Piloto</span><h3>Para conhecer o método</h3>
+          <ul className="cv-list"><li>Uma turma de líderes</li><li>Uma obra do catálogo</li><li>Conversa ao vivo de 60 a 90 minutos</li><li>Relatório da organização com o mapa do grupo</li></ul>
+          <a className="cv-btn cv-btn-line" href="#proposta">Pedir proposta</a></div>
+        <div className="cv-plan cv-plan-hl"><span className="cv-plan-tag">Programa de 90 dias</span><h3>Para medir a mudança</h3>
+          <ul className="cv-list"><li>Tudo do piloto</li><li>3 práticas para o grupo, cada uma com um responsável</li><li>Pulso da equipe no dia 60</li><li>Nova obra no dia 90 e relatório de antes e depois</li></ul>
+          <a className="cv-btn cv-btn-main" href="#proposta">Pedir proposta</a></div>
+        <div className="cv-plan"><span className="cv-plan-tag">Trilha com certificado</span><h3>Para formar líderes</h3>
+          <ul className="cv-list"><li>Várias obras ao longo do ano, cada uma com um tema de liderança</li><li>Uma conversa por obra</li><li>Certificado individual para quem cumpre a trilha</li><li>Relatório da evolução do grupo</li></ul>
+          <a className="cv-btn cv-btn-line" href="#proposta">Pedir proposta</a></div>
+      </div>
+      <p className="cv-fine">A conversa pode ser conduzida pela equipe do Coonto ou por quem a sua organização indicar, on-line ou presencial.</p>
+    </div></section>
+
     <section className="cv-sec-tight"><div className="cv-wrap"><div className="cv-cta">
       <div><h2>Sob medida para a sua organização.</h2><p>Tem um tema próprio, como uma mudança, uma meta nova ou um valor da casa? Criamos uma experiência personalizada com o mesmo método: história, decisões, mapa do grupo e conversa.</p></div>
       <div className="cv-actions" style={{ marginTop: 0 }}><a className="cv-btn cv-btn-main" href="#proposta">Conversar sobre um projeto</a></div>
