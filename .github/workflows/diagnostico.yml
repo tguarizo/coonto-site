@@ -11,7 +11,7 @@ jobs:
     steps:
       - name: DNS e HTTPS dos endereços
         run: |
-          for h in coonto.com novo.coonto.com corporate.coonto.com crm.coonto.com crm.novo.coonto.com crm.dev.coonto.com dev.coonto.com; do
+          for h in coonto.com corporate.coonto.com crm.coonto.com novo.coonto.com dev.coonto.com corporate.dev.coonto.com crm.dev.coonto.com; do
             echo "== $h  A: $(dig +short A $h @8.8.8.8 | tr '\n' ' ')"
             curl -sS -o /dev/null -m 20 -w "   /login HTTPS %{http_code}\n" https://$h/login || echo "   sem resposta"
           done
