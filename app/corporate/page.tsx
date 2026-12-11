@@ -119,6 +119,6 @@ export default function Corporate() {
         <ul className="cv-list"><li>Grupos a partir de 8 líderes</li><li>Tudo on-line, no celular ou no computador</li><li>Obra do catálogo ou experiência sob medida</li></ul></div>
       <ProposalForm corporate />
     </div></section>
-    <CvFooter />
+    <CvFooter linha="corporate" />
   </main>;
 }

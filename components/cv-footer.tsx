@@ -1,4 +1,6 @@
-export function CvFooter() {
+import { COONTO_VERSION, LANDING_VERSIONS, isTestEnvironment } from "@/lib/version";
+
+export function CvFooter({ linha = "literatura" }: { linha?: "literatura" | "corporate" }) {
   const m = process.env.CORPORATE_DOMAIN && process.env.DOMAIN ? `https://${process.env.DOMAIN}` : "";
   const c = process.env.CORPORATE_DOMAIN ? `https://${process.env.CORPORATE_DOMAIN}/` : "/corporate";
   return <footer className="cv-foot"><div className="cv-wrap">
@@ -9,5 +11,6 @@ export function CvFooter() {
       <div><strong>Coonto</strong><a href={`${m}/parceiros`}>Parceiros e criadores</a><a href={c}>Coonto Corporate</a><a href={`${m}/ajuda`}>Ajuda</a><a href={`${m}/login?return_to=%2Fambientes`}>Entrar</a></div>
     </div>
     <small>© 2026 Coonto · Os textos das obras em domínio público são reproduzidos sem alteração, com os créditos.</small>
+    <small className="cv-ver">{linha === "corporate" ? "Coonto Corporate" : "Coonto Literatura"} · página v{LANDING_VERSIONS[linha]} · sistema v{COONTO_VERSION}{isTestEnvironment() ? " · ambiente de testes" : ""}</small>
   </div></footer>;
 }

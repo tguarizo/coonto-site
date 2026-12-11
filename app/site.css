@@ -208,3 +208,5 @@
 @media (max-width:980px){ .cv-refs,.cv-uniq{grid-template-columns:1fr 1fr} }
 @media (max-width:620px){ .cv-refs,.cv-uniq,.cv-nums{grid-template-columns:1fr} .cv-compare th,.cv-compare td{padding:10px; font-size:.85rem} }
 .cv-corp .cv-kicker { color:#0f9e6a !important; }
+
+.cv-foot .cv-ver{display:block;margin-top:6px;opacity:.6;font-size:12px}
