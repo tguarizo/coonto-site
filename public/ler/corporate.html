@@ -141,9 +141,9 @@ const DATA={"lideranca": {"obra": "O Alienista", "selo": "Coonto Corporate", "ro
 const $=s=>document.querySelector(s),esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const app=$('#app'),au=$('#au'),capEl=$('#cap');
 const NOSITE=/^\/ler\//.test(location.pathname);
-let K=null,W=null,S=[],k=0,ch={},emp='',nome='',seqId=0,cd=null,done=false,paused=false;
+let K=null,W=null,S=[],k=0,ch={},emp='',nome='',seqId=0,cd=null,nxLock=false,done=false,paused=false;
 /* espera que respeita a pausa: o tempo só corre quando não está pausado */
-function wait(ms,cb){let left=ms;const t=setInterval(()=>{if(paused)return;left-=100;if(left<=0){clearInterval(t);cb()}},100)}
+function wait(ms,cb){let left=ms;const my=seqId;const t=setInterval(()=>{if(my!==seqId){clearInterval(t);return}if(paused)return;left-=100;if(left<=0){clearInterval(t);cb()}},100)}
 function sid(){try{let v=localStorage.getItem('coonto-sid');if(!v){v=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random());localStorage.setItem('coonto-sid',v)}return v}catch(e){return 'x'}}
 function ev(tipo,d){if(!NOSITE||!K)return;try{fetch('/api/leitura',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',keepalive:true,body:JSON.stringify(Object.assign({obra:K,tipo,sid:sid(),pos:k,total:S.length},d||{}))}).catch(()=>{})}catch(e){}}
 const has=id=>W.files.includes(id),A=id=>W.audio+id+'.mp3';
@@ -160,10 +160,10 @@ function seq(items,fim){const my=++seqId;let i=0;
   const fb=()=>wait(ms,()=>{if(my===seqId){it.off&&it.off();step()}});
   if(it.id&&has(it.id)){au.src=A(it.id);au.currentTime=0;au.onended=()=>{if(my===seqId){it.off&&it.off();wait(350,step)}};if(paused)return;au.play().catch(()=>{au.onended=null;fb()})}else fb()};
  step()}
-function stopAll(){seqId++;au.pause();au.onended=null;clearInterval(cd);cd=null}
+function stopAll(){seqId++;au.pause();au.onended=null;clearInterval(cd);cd=null;document.querySelectorAll('video').forEach(v=>{v.onended=null;v.onerror=null;v.pause()})}
 function topBar(){const p=Math.round(k/(S.length-1)*100);return `<div class="top"><img src="img/logo-escuro.png" alt="Coonto"><span class="t">${esc(W.rotulo)}</span><span class="emp">${esc(emp)}</span></div><div class="prog"><i style="width:${p}%"></i></div>`}
 function bar(label){return `<div class="bar"><button class="bk" id="bk" aria-label="Voltar" ${k<=0?'disabled':''}>‹</button><button class="btn go" id="go" disabled>${label||'Continuar'}</button><button class="snd pz" id="pz" aria-label="Pausar">${paused?'▶':'❚❚'}</button><button class="snd" id="snd" aria-label="Ouvir de novo">↻</button></div>`}
-function ready(auto){done=true;const g=$('#go');if(!g)return;g.disabled=false;g.classList.add('pulse');if(auto===false)return;let n=4;g.dataset.l=g.textContent;g.textContent=g.dataset.l+' · '+n;cd=setInterval(()=>{if(paused){g.textContent=g.dataset.l+' · pausado';return}n--;if(n<=0){clearInterval(cd);next()}else g.textContent=g.dataset.l+' · '+n},1000)}
+function ready(auto){const g=$('#go');if(!g||cd)return;done=true;g.disabled=false;g.classList.add('pulse');if(auto===false)return;let n=4;g.dataset.l=g.textContent;g.textContent=g.dataset.l+' · '+n;cd=setInterval(()=>{if(paused){g.textContent=g.dataset.l+' · pausado';return}n--;if(n<=0){clearInterval(cd);next()}else g.textContent=g.dataset.l+' · '+n},1000)}
 function togglePause(){paused=!paused;const b=$('#pz');if(b){b.textContent=paused?'▶':'❚❚';b.setAttribute('aria-label',paused?'Continuar a narração':'Pausar');b.classList.toggle('on',paused)}
  if(paused){au.pause();document.querySelectorAll('video').forEach(v=>v.pause())}else{const v=$('#fv');if(v&&v.classList.contains('on')&&!v.ended)v.play().catch(()=>{});else if(au.src&&au.onended&&!au.ended)au.play().catch(()=>{})}}
 document.addEventListener('keydown',e=>{if(e.code==='Space'&&!/INPUT|TEXTAREA|BUTTON/.test(document.activeElement.tagName)&&$('#pz')){e.preventDefault();togglePause()}});
@@ -203,7 +203,7 @@ function render(){stopAll();done=false;paused=false;store();window.scrollTo(0,0)
  app.innerHTML=h;app.classList.toggle('fix',!!$('.bar'));wire(play);setTimeout(()=>{if(S[k]===s)play()},450)}
 function pick(d,i){stopAll();ch[d.id]=i;store();const o=d.opcoes[i];ev('decisao',{decisao:d.id,opcao:i,postura:o.postura||null,texto:o.texto});
  document.querySelectorAll('.opt').forEach(b=>b.classList.toggle('lit',+b.dataset.i===i));const aid='L_'+d.id+'_o'+'abc'[i];if(has(aid)){au.src=A(aid);au.currentTime=0;const my=seqId;au.onended=()=>{if(my===seqId)wait(500,next)};au.play().catch(()=>wait(700,next))}else wait(700,next)}
-function next(){stopAll();if(S[k].t==='decidir'&&ch[S[k].d.id]==null)return;if(k<S.length-1){k++;render();if(S[k].t==='relatorio')ev('final',fimInfo())}}
+function next(){if(nxLock)return;nxLock=true;setTimeout(()=>nxLock=false,400);stopAll();if(S[k].t==='decidir'&&ch[S[k].d.id]==null)return;if(k<S.length-1){k++;render();if(S[k].t==='relatorio')ev('final',fimInfo())}}
 function back(){stopAll();if(k>0){k--;render()}}
 /* grupo simulado: 8 pessoas, sorteio fixo pelo nome da empresa */
 function rng(seed){let h=1779033703^seed.length;for(const c of seed){h=Math.imul(h^c.charCodeAt(0),3432918353);h=h<<13|h>>>19}return()=>{h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);return((h^=h>>>16)>>>0)/4294967296}}
@@ -273,4 +273,4 @@ function entrada(){const sv=saved();const cv=W.cover;app.classList.remove('fix')
  b.onclick=()=>{emp=em.value.trim();nome=$('#no').value.trim();ch={};k=0;ev('inicio');unlock();render()}}
 function unlock(){try{au.src='data:audio/mp3;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjU4Ljc2LjEwMAAAAAAAAAAAAAAA//tQAAAAAAAAAAAAAAAAAAAAAAAASW5mbwAAAA8AAAACAAABIADAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDA//////////////////////////////////////////////////////////////////8AAAAATGF2YzU4LjEzAAAAAAAAAAAAAAAAJAAAAAAAAAAAASDs90hvAAAAAAAAAAAAAAAAAAAA//sQZAAP8AAAaQAAAAgAAA0gAAABAAABpAAAACAAADSAAAAETEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV';au.play().catch(()=>{})}catch(e){}}
 const qp=new URLSearchParams(location.search);K=DATA[qp.get('obra')]?qp.get('obra'):Object.keys(DATA)[0];W=DATA[K];build();entrada();
-</script><div class="ver" id="ver">Player Corporate v1.2.0</div><script>(function(){var h=location.hostname;if(/(^|\.|-)dev\./.test(h)||/-dev\./.test(h)||h.indexOf('dev.')===0||h==='localhost'){var e=document.getElementById('ver');e.textContent+=' · ambiente de testes'}})()</script></body></html>
+</script><div class="ver" id="ver">Player Corporate v1.2.1</div><script>(function(){var h=location.hostname;if(/(^|\.|-)dev\./.test(h)||/-dev\./.test(h)||h.indexOf('dev.')===0||h==='localhost'){var e=document.getElementById('ver');e.textContent+=' · ambiente de testes'}})()</script></body></html>
