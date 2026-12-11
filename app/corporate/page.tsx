@@ -67,6 +67,32 @@ export default function Corporate() {
     </div></section>
 
 
+    <section className="cv-sec cv-dark" id="relatorio"><div className="cv-wrap">
+      <div className="cv-sec-head"><p className="cv-kicker">O que a organização recebe</p><h2>Um retrato de como o seu grupo decide.</h2>
+        <p className="cv-lead">As decisões de cada pessoa viram um mapa do grupo, sem identificar ninguém. É a base da conversa e da medição em 90 dias.</p></div>
+      <div className="cv-viz">
+        <div className="cv-viz-card"><small>Índice de silêncio</small>
+          <svg viewBox="0 0 120 72" className="cv-gauge" aria-hidden="true"><path d="M10 62 A50 50 0 0 1 110 62" fill="none" stroke="#24345f" strokeWidth="12" strokeLinecap="round" /><path d="M10 62 A50 50 0 0 1 63.1 12.1" fill="none" stroke="#ffcf5a" strokeWidth="12" strokeLinecap="round" /></svg>
+          <b className="cv-viz-big">52%</b><p>das decisões em que os líderes não questionaram a autoridade técnica.</p></div>
+        <div className="cv-viz-card"><small>Como o grupo decide</small>
+          <svg viewBox="0 0 120 120" className="cv-donut" aria-hidden="true"><circle cx="60" cy="60" r="40" fill="none" stroke="#ffcf5a" strokeWidth="18" strokeDasharray="55.3 196.0" strokeDashoffset="0.0" transform="rotate(-90 60 60)" /><circle cx="60" cy="60" r="40" fill="none" stroke="#3fe0a8" strokeWidth="18" strokeDasharray="120.6 130.7" strokeDashoffset="-55.3" transform="rotate(-90 60 60)" /><circle cx="60" cy="60" r="40" fill="none" stroke="#8b8fd6" strokeWidth="18" strokeDasharray="75.4 175.9" strokeDashoffset="-175.9" transform="rotate(-90 60 60)" /></svg>
+          <ul className="cv-legend"><li><i style={{ background: "#ffcf5a" }} /><b>22%</b> confiou na autoridade</li><li><i style={{ background: "#3fe0a8" }} /><b>48%</b> questionou</li><li><i style={{ background: "#8b8fd6" }} /><b>30%</b> protegeu-se</li></ul></div>
+        <div className="cv-viz-card"><small>Onde está o ponto cego</small>
+          <div className="cv-hbars">
+            <div><span>deixariam uma decisão técnica sem ninguém acompanhando</span><i><u style={{ width: "56%" }} /></i><b>5 de 9</b></div>
+            <div><span>aceitariam calados um critério novo imposto por um especialista</span><i><u style={{ width: "44%" }} /></i><b>4 de 9</b></div>
+            <div><span>trocariam de lado quando o poder muda de mão</span><i><u style={{ width: "44%" }} /></i><b>4 de 9</b></div>
+          </div></div>
+        <div className="cv-viz-card"><small>Hoje e no dia 90</small>
+          <div className="cv-cols">
+            <div><em>Questiona</em><div className="cv-colpair"><span style={{ height: "30%" }} className="cv-c0"><b>30%</b></span><span style={{ height: "55%" }} className="cv-c1"><b>55%</b></span></div></div>
+            <div><em>Silêncio</em><div className="cv-colpair"><span style={{ height: "70%" }} className="cv-c2"><b>70%</b></span><span style={{ height: "45%" }} className="cv-c1"><b>45%</b></span></div></div>
+          </div><p className="cv-viz-note"><span className="cv-dot cv-c0" />hoje <span className="cv-dot cv-c1" />dia 90</p></div>
+      </div>
+      <p className="cv-fine">Exemplo com dados ilustrativos de um grupo de 9 líderes. Cada organização recebe o próprio relatório, com laudo técnico e referências, em PDF.</p>
+      <div className="cv-actions" style={{ marginTop: 18 }}><a className="cv-btn cv-btn-main" href={lerHref("lideranca")}>Experimentar e ver o relatório</a></div>
+    </div></section>
+
     <section className="cv-sec"><div className="cv-wrap">
       <div className="cv-sec-head"><p className="cv-kicker">Só o Coonto</p><h2>O método das grandes escolas, em português, para todos os níveis.</h2></div>
       <div className="cv-uniq">

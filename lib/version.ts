@@ -7,7 +7,7 @@ export const COONTO_VERSION = packageInfo.version;
  *  As versões dos players ficam no coonto-builder (player/versoes.json) e aparecem no próprio player. */
 export const LANDING_VERSIONS = {
   literatura: "1.0.0",
-  corporate: "1.0.0",
+  corporate: "1.1.0",
 } as const;
 
 export const isTestEnvironment = () => /^dev\.|\.dev\.|-dev\./.test(process.env.DOMAIN || "");
