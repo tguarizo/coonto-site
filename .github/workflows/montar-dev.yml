@@ -2,7 +2,7 @@ name: Montar o ambiente de testes (dev.coonto.com)
 
 # Tony (10/12/2026): "o dev sempre será o ambiente oficial de testes".
 # Substitui o site antigo de /opt/coonto/dev pelo site novo, com banco próprio e vazio:
-#   dev.coonto.com (Literatura) · corporate.dev.coonto.com (Corporate) · crm.dev.coonto.com (CRM)
+#   dev.coonto.com (Literatura) · corporate-dev.coonto.com (Corporate) · crm.dev.coonto.com (CRM)
 # Antes: cópia do banco antigo (dados de simulação) e da pasta antiga, em /opt/coonto/arquivo-dev-antigo-*.
 on:
   workflow_dispatch:
@@ -38,7 +38,7 @@ jobs:
           cd /opt/coonto/dev
           # .env do teste: parte do .env do site principal, com endereços, porta, banco e segredo próprios
           grep -v -E '^(DOMAIN|CRM_DOMAIN|CORPORATE_DOMAIN|REDIRECT_DOMAINS|APP_PORT|POSTGRES_PASSWORD|AUTH_SECRET|PAYMENT_PROVIDER|MERCADOPAGO_[A-Z_]*)=' /opt/coonto/novo/.env > .env
-          printf 'DOMAIN=dev.coonto.com\nCRM_DOMAIN=crm.dev.coonto.com\nCORPORATE_DOMAIN=corporate.dev.coonto.com\nAPP_PORT=3100\nPOSTGRES_PASSWORD=%s\nAUTH_SECRET=%s\n' "$(openssl rand -hex 24)" "$(openssl rand -hex 48)" >> .env
+          printf 'DOMAIN=dev.coonto.com\nCRM_DOMAIN=crm.dev.coonto.com\nCORPORATE_DOMAIN=corporate-dev.coonto.com\nAPP_PORT=3100\nPOSTGRES_PASSWORD=%s\nAUTH_SECRET=%s\n' "$(openssl rand -hex 24)" "$(openssl rand -hex 48)" >> .env
           chmod 600 .env
           grep -E '^(DOMAIN|CRM_DOMAIN|CORPORATE_DOMAIN|APP_PORT|AUTH_MODE)=' .env
           if bash ./coonto.sh install </dev/null > /tmp/dev.log 2>&1; then grep -E 'Coonto\]' /tmp/dev.log | tail -4

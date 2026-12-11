@@ -1,0 +1,33 @@
+name: Corporate de testes em corporate-dev.coonto.com
+
+# Autorizado pelo Tony em 11/12/2026: a Locaweb não publica "corporate.dev"; "corporate-dev" funciona.
+on:
+  workflow_dispatch:
+
+jobs:
+  trocar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Servidor
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SERVER_USER: ${{ secrets.SERVER_USER }}
+          SERVER_HOST: ${{ secrets.SERVER_HOST }}
+        run: |
+          mkdir -p ~/.ssh && echo "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/id_rsa && chmod 600 ~/.ssh/id_rsa
+          ssh-keyscan -H "$SERVER_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+          cat > /tmp/remoto.sh <<'EOS'
+          set -euo pipefail
+          cd /opt/coonto/dev
+          b=".env.bak-$(date +%Y%m%d-%H%M%S)"; cp -p .env "$b"; echo "cópia: /opt/coonto/dev/$b"
+          sed -i '/^CORPORATE_DOMAIN=/d' .env; echo 'CORPORATE_DOMAIN=corporate-dev.coonto.com' >> .env
+          grep -E '^(DOMAIN|CRM_DOMAIN|CORPORATE_DOMAIN)=' .env
+          if bash ./coonto.sh update </dev/null > /tmp/cdev.log 2>&1; then grep -E 'Coonto\]' /tmp/cdev.log | tail -3
+          else echo "!! falhou; voltando"; tail -20 /tmp/cdev.log; cp -p "$b" .env; bash ./coonto.sh update </dev/null >/dev/null 2>&1 || true; exit 1; fi
+          sleep 60; docker logs --since 3m caddy_global 2>&1 | grep -F corporate-dev.coonto.com | grep -o '"msg":"[^"]*"' | sort | uniq -c | tail -5
+          EOS
+          scp -o StrictHostKeyChecking=no /tmp/remoto.sh ${SERVER_USER}@${SERVER_HOST}:/tmp/coonto-cdev.sh
+          ssh -o StrictHostKeyChecking=no ${SERVER_USER}@${SERVER_HOST} 'sudo bash /tmp/coonto-cdev.sh; r=$?; rm -f /tmp/coonto-cdev.sh; exit $r'
+      - name: Conferir de fora
+        run: |
+          for u in https://corporate-dev.coonto.com/ https://dev.coonto.com/api/health https://crm.dev.coonto.com/login https://coonto.com/api/health https://corporate.coonto.com/ https://crm.coonto.com/login; do curl -sS -o /dev/null -m 20 -w "$u %{http_code}\n" "$u" || echo "$u sem resposta"; done

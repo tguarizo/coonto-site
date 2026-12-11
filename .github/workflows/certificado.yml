@@ -20,4 +20,4 @@ jobs:
           ssh -o StrictHostKeyChecking=no ${SERVER_USER}@${SERVER_HOST} 'sudo docker exec caddy_global caddy reload --config /etc/caddy/Caddyfile --force </dev/null; sleep 75; sudo docker logs --since 3m caddy_global 2>&1 | grep -i -E "obtained|error" | grep -o "\"identifier\":\"[^\"]*\"\|\"msg\":\"[^\"]*\"" | paste - - | sort | uniq | tail -12'
       - name: Conferir de fora
         run: |
-          for u in https://coonto.com/api/health https://corporate.coonto.com/ https://crm.coonto.com/login https://dev.coonto.com/api/health https://corporate.dev.coonto.com/ https://crm.dev.coonto.com/login; do curl -sS -o /dev/null -m 20 -w "$u %{http_code}\n" "$u" || echo "$u sem resposta"; done
+          for u in https://coonto.com/api/health https://corporate.coonto.com/ https://crm.coonto.com/login https://dev.coonto.com/api/health https://corporate-dev.coonto.com/ https://crm.dev.coonto.com/login; do curl -sS -o /dev/null -m 20 -w "$u %{http_code}\n" "$u" || echo "$u sem resposta"; done
