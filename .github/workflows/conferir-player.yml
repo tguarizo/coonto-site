@@ -1,0 +1,15 @@
+name: Conferir a versão dos players publicados (somente leitura)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  conferir:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for u in https://corporate-dev.coonto.com/ler/corporate.html https://corporate.coonto.com/ler/corporate.html https://dev.coonto.com/ler/corporate.html https://coonto.com/ler/corporate.html; do
+            h=$(curl -sS -D - -o /tmp/p.html -m 30 "$u?obra=lideranca" | tr -d '\r' | grep -i -E '^(cache-control|etag|last-modified|age|cf-cache-status):' | tr '\n' ' ')
+            v=$(grep -o 'Player Corporate v[0-9.]*' /tmp/p.html | head -1); pz=$(grep -c 'togglePause' /tmp/p.html)
+            echo "$u -> ${v:-sem versão} · pausa: $pz · $h"
+          done
