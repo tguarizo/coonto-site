@@ -1,0 +1,19 @@
+name: Testar o formulário de proposta (grava um pedido de teste)
+on:
+  workflow_dispatch:
+    inputs:
+      host:
+        description: "Endereço (ex.: corporate.coonto.com)"
+        required: true
+        default: corporate.coonto.com
+jobs:
+  testar:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          h="${{ inputs.host }}"
+          curl -sS -m 30 -o /tmp/r.json -w "HTTP %{http_code}\n" -X POST "https://$h/api/propostas" \
+            -H 'content-type: application/json' \
+            --data '{"kind":"empresa","line":"corporate","name":"Teste automático do formulário (pode apagar)","email":"teste@coonto.com","organization":"Teste Coonto","people":"12","message":"Pedido de teste gravado pelo Claude para conferir o formulário em produção. Pode apagar."}'
+          cat /tmp/r.json; echo
+          curl -sS -m 30 -o /dev/null -w "Página Corporate: HTTP %{http_code}\n" "https://$h/"
