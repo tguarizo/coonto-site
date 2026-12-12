@@ -202,7 +202,7 @@ wait_public(){
 backup(){ load_env; bash scripts/backup.sh; }
 
 deploy(){
-  as_root "$@"; install_prerequisites; [[ -f .env ]] || configure; preflight; load_env
+  as_root "$@"; install_prerequisites; [[ -f .env ]] || configure; free_space; preflight; load_env
   if docker image inspect "${APP_IMAGE}:current" >/dev/null 2>&1; then docker tag "${APP_IMAGE}:current" "${APP_IMAGE}:previous"; fi
   if docker compose ps --status running 2>/dev/null | grep 'db' >/dev/null; then log "Gerando backup antes da atualização"; backup; fi
   log "Iniciando PostgreSQL"
@@ -218,7 +218,16 @@ deploy(){
   configure_caddy
   configure_backup_cron
   wait_public
+  free_space
   log "Instalação concluída sem substituir o proxy existente: https://${DOMAIN}"
+}
+
+# Limpa o que cada build deixa para trás: cache de build com mais de um dia e imagens sem nome.
+# Não toca em imagens com nome (current/previous do Coonto e as de outros sistemas do servidor).
+free_space(){
+  docker builder prune -f --filter until=24h >/dev/null 2>&1 || true
+  docker image prune -f >/dev/null 2>&1 || true
+  log "Espaço livre: $(df -h "$ROOT_DIR" | awk 'NR==2{print $4}')"
 }
 
 status(){ load_env; docker compose ps; echo; systemctl is-active "$CADDY_SERVICE" || true; caddy validate --config "$CADDYFILE" --adapter caddyfile || true; echo; curl -fsS --max-time 10 "http://127.0.0.1:${APP_PORT}/api/health" || true; echo; }

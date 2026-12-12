@@ -1,5 +1,6 @@
 import { query } from "@/lib/db";
 import { recordCrmEvent } from "@/lib/crm-events";
+import { sendEmail } from "@/lib/message-provider.cjs";
 
 const kinds = ["sala", "escola", "rede", "governo", "empresa"] as const;
 const text = (v: unknown, max: number) => String(v ?? "").trim().slice(0, max);
@@ -21,6 +22,20 @@ export async function POST(request: Request) {
         Number.isFinite(people) && people > 0 ? people : null, text(body.city, 120) || null, text(body.state, 2).toUpperCase() || null,
         text(body.works, 400) || null, text(body.message, 4000) || null]);
     await recordCrmEvent({ type: "license_request_received", relatedType: "license_request", relatedId: id, channel: `${line}:${kind}` });
+    // Aviso para a equipe: um pedido não pode ficar parado no CRM sem ninguém saber.
+    const equipe = (process.env.NOTIFY_EMAILS || process.env.ADMIN_EMAILS || "").split(",").map(x => x.trim()).filter(Boolean);
+    if (equipe.length) {
+      const linhas = [
+        `Novo pedido de proposta (${line === "corporate" ? "Coonto Corporate" : "Coonto Literatura"}, ${kind})`, "",
+        `Organização: ${organization}`, `Nome: ${name}`, `E-mail: ${email}`,
+        text(body.phone, 40) && `Telefone: ${text(body.phone, 40)}`, text(body.role, 120) && `Cargo: ${text(body.role, 120)}`,
+        Number.isFinite(people) && people > 0 && `Pessoas: ${people}`,
+        (text(body.city, 120) || text(body.state, 2)) && `Local: ${[text(body.city, 120), text(body.state, 2).toUpperCase()].filter(Boolean).join(" / ")}`,
+        text(body.works, 400) && `Obras: ${text(body.works, 400)}`, text(body.message, 4000) && `\nMensagem:\n${text(body.message, 4000)}`,
+        "", "O pedido está no CRM, em Propostas (crm.coonto.com/backoffice/propostas).",
+      ].filter(Boolean).join("\n");
+      await Promise.allSettled(equipe.map(to => sendEmail(to, `Coonto: novo pedido de ${organization}`, linhas)));
+    }
     return Response.json({ ok: true }, { status: 201 });
   } catch (error) {
     console.error("license_request_failed", error);
