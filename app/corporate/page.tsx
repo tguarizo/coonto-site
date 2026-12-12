@@ -127,12 +127,33 @@ export default function Corporate() {
           <a className="cv-btn cv-btn-line" href="#proposta">Pedir proposta</a></div>
         <div className="cv-plan cv-plan-hl"><span className="cv-plan-tag">Programa de 90 dias</span><h3>Para medir a mudança</h3>
           <ul className="cv-list"><li>Tudo do piloto</li><li>3 práticas para o grupo, cada uma com um responsável</li><li>Pulso da equipe no dia 60</li><li>Nova obra no dia 90 e relatório de antes e depois</li></ul>
+          <a className="cv-link" href="#programa">Ver o passo a passo →</a>
           <a className="cv-btn cv-btn-main" href="#proposta">Pedir proposta</a></div>
         <div className="cv-plan"><span className="cv-plan-tag">Trilha com certificado</span><h3>Para formar líderes</h3>
           <ul className="cv-list"><li>Várias obras ao longo do ano, cada uma com um tema de liderança</li><li>Uma conversa por obra</li><li>Certificado individual para quem cumpre a trilha</li><li>Relatório da evolução do grupo</li></ul>
           <a className="cv-btn cv-btn-line" href="#proposta">Pedir proposta</a></div>
       </div>
       <p className="cv-fine">A conversa pode ser conduzida pela equipe do Coonto ou por quem a sua organização indicar, on-line ou presencial.</p>
+    </div></section>
+
+    <section className="cv-sec" id="programa"><div className="cv-wrap">
+      <div className="cv-sec-head"><p className="cv-kicker">Programa de 90 dias</p><h2>O que acontece, semana a semana.</h2>
+        <p className="cv-lead">O programa mede se o jeito de decidir do grupo muda. Cada etapa tem um responsável, um tempo combinado e uma entrega para o RH.</p></div>
+      <ol className="cv-prog">
+        <li><div className="cv-prog-when">Semana 0</div><h3>Alinhamento</h3><p>Reunião on-line com o RH para definir o tema, o grupo, as datas e o indicador da casa que vai ser acompanhado. As equipes dos líderes respondem o pulso inicial: 5 perguntas, anônimas.</p><dl><dt>Quem e quanto tempo</dt><dd>RH e Coonto · 60 min</dd><dt>Entrega</dt><dd>Plano do programa com datas</dd></dl></li>
+        <li><div className="cv-prog-when">Semana 1</div><h3>Experiência</h3><p>Cada líder vive a obra sozinho, no celular ou no computador, quando quiser, dentro de 5 dias úteis. As decisões de todos formam o mapa do grupo.</p><dl><dt>Quem e quanto tempo</dt><dd>Líderes · cerca de 15 min</dd><dt>Entrega</dt><dd>Relatório da organização com laudo técnico</dd></dl></li>
+        <li><div className="cv-prog-when">Semana 2</div><h3>Conversa ao vivo</h3><p>O mediador conduz o grupo pelo próprio mapa: onde decide bem, onde se cala. O grupo escolhe 3 práticas, cada uma com um responsável e um prazo.</p><dl><dt>Quem e quanto tempo</dt><dd>Líderes e mediador · 60 a 90 min</dd><dt>Entrega</dt><dd>Registro das 3 práticas e dos responsáveis</dd></dl></li>
+        <li><div className="cv-prog-when">Dias 15 a 60</div><h3>Prática</h3><p>As 3 práticas entram na rotina. A cada 15 dias, um lembrete curto com a prática da vez. No dia 30, o mediador revisa com o RH e os responsáveis o que funciona e o que ajustar.</p><dl><dt>Quem e quanto tempo</dt><dd>Responsáveis e RH · 30 min no dia 30</dd><dt>Entrega</dt><dd>Ajustes das práticas</dd></dl></li>
+        <li><div className="cv-prog-when">Dia 60</div><h3>Pulso da equipe</h3><p>As equipes respondem de novo as mesmas 5 perguntas do início. É a visão de quem é liderado, não só do líder.</p><dl><dt>Quem e quanto tempo</dt><dd>Equipes · 3 min</dd><dt>Entrega</dt><dd>Pulso do dia 0 comparado com o do dia 60</dd></dl></li>
+        <li><div className="cv-prog-when">Dia 90</div><h3>Nova obra e encerramento</h3><p>Os líderes vivem uma nova obra com dilemas equivalentes. No encontro final, o grupo vê o antes e o depois e decide o que manter.</p><dl><dt>Quem e quanto tempo</dt><dd>Líderes · 15 min + 60 min</dd><dt>Entrega</dt><dd>Relatório comparativo em PDF</dd></dl></li>
+      </ol>
+      <div className="cv-prog-time">
+        <div><b>cerca de 3 horas</b><span>de cada líder, em 90 dias, fora a prática no dia a dia</span></div>
+        <div><b>cerca de 4 horas</b><span>do RH: alinhamento, revisão do dia 30 e encerramento</span></div>
+        <div><b>6 minutos</b><span>de cada pessoa das equipes: o pulso no início e no dia 60</span></div>
+        <div><b>4 entregas</b><span>relatório inicial, registro das práticas, pulso comparado e relatório final</span></div>
+      </div>
+      <p className="cv-fine">Datas, tamanho do grupo e formato dos encontros são combinados com a sua organização. Nenhuma resposta individual é mostrada ao RH: só o desenho do grupo.</p>
     </div></section>
 
     <section className="cv-sec-tight"><div className="cv-wrap"><div className="cv-cta">

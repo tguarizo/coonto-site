@@ -239,3 +239,21 @@
 .cv-dot { display:inline-block; width:10px; height:10px; border-radius:3px; margin-left:6px; }
 @media (max-width:980px){ .cv-viz{grid-template-columns:1fr 1fr} }
 @media (max-width:620px){ .cv-viz{grid-template-columns:1fr} }
+
+/* Programa de 90 dias, passo a passo */
+.cv-prog { list-style:none; margin:8px 0 0; padding:0; display:grid; grid-template-columns:repeat(3,1fr); gap:16px; counter-reset:etapa; }
+.cv-prog li { position:relative; background:#fff; border:1px solid var(--line); border-radius:22px; padding:24px 22px 20px; display:flex; flex-direction:column; gap:8px; counter-increment:etapa; }
+.cv-prog li::before { content:counter(etapa); position:absolute; top:20px; right:20px; width:34px; height:34px; border-radius:50%; display:grid; place-items:center; background:var(--navy); color:var(--mint); font-weight:900; font-size:.95rem; }
+.cv-prog-when { font-size:.75rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:#0f9e6a; }
+.cv-prog h3 { margin:0; font-size:1.25rem; }
+.cv-prog p { margin:0; color:var(--muted); font-size:.95rem; line-height:1.5; }
+.cv-prog dl { margin:auto 0 0; padding-top:12px; border-top:1px solid var(--line); display:grid; gap:2px; font-size:.86rem; }
+.cv-prog dt { font-weight:800; color:var(--ink); font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; margin-top:6px; }
+.cv-prog dd { margin:0; color:var(--muted); }
+.cv-prog-time { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:22px; }
+.cv-prog-time div { background:var(--navy); color:#fff; border-radius:18px; padding:18px; }
+.cv-prog-time b { display:block; font-size:1.35rem; color:var(--mint); margin-bottom:4px; }
+.cv-prog-time span { color:#c3cde4; font-size:.88rem; line-height:1.4; }
+.cv-link { color:#0f9e6a; font-weight:700; text-decoration:none; }
+@media (max-width:980px){ .cv-prog{grid-template-columns:1fr 1fr} .cv-prog-time{grid-template-columns:1fr 1fr} }
+@media (max-width:620px){ .cv-prog,.cv-prog-time{grid-template-columns:1fr} }
