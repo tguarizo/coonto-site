@@ -13,7 +13,7 @@ export async function CvHeader({ atual = "", corporate = false }: { atual?: stri
   const user = await getCurrentUser().catch(() => null);
   let conta = user ? { href: "/ambientes", label: "Minha área" } : { href: "/login?return_to=%2Fambientes", label: "Entrar" };
   const nav = corporate
-    ? [{ href: "#como", label: "Como funciona" }, { href: "#exemplo", label: "Exemplo" }, { href: "#proposta", label: "Proposta" }]
+    ? [{ href: "#como", label: "Como funciona" }, { href: "#relatorio", label: "Relatório" }, { href: "#exemplo", label: "Obras" }, { href: "#formatos", label: "Formatos" }]
     : links;
   const corpDomain = process.env.CORPORATE_DOMAIN, mainDomain = process.env.DOMAIN;
   const outro = corporate
@@ -26,10 +26,10 @@ export async function CvHeader({ atual = "", corporate = false }: { atual?: stri
     <nav className="cv-nav" aria-label="Navegação principal">
       {nav.map(l => <a key={l.href} href={l.href} aria-current={atual === l.href ? "page" : undefined}>{l.label}</a>)}
       <a className="cv-nav-soft" href={outro.href}>{outro.label}</a>
-      <a className="cv-btn cv-btn-main cv-btn-small" href={conta.href}>{conta.label}</a>
+      {corporate ? <a className="cv-btn cv-btn-main cv-btn-small" href="#proposta">Pedir proposta</a> : <a className="cv-btn cv-btn-main cv-btn-small" href={conta.href}>{conta.label}</a>}
     </nav>
     <details className="cv-menu"><summary aria-label="Abrir menu">Menu</summary><nav aria-label="Menu">
-      {nav.map(l => <a key={l.href} href={l.href}>{l.label}</a>)}<a href={outro.href}>{outro.label}</a><a href={conta.href}>{conta.label}</a>
+      {nav.map(l => <a key={l.href} href={l.href}>{l.label}</a>)}<a href={outro.href}>{outro.label}</a>{corporate ? <a href="#proposta">Pedir proposta</a> : <a href={conta.href}>{conta.label}</a>}
     </nav></details>
   </div></header>;
 }
