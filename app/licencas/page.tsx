@@ -8,11 +8,11 @@ export const metadata = { title: "Licenças do Coonto — Anual e Passe Vestibul
 export const dynamic = "force-dynamic";
 
 function Preco({ valor, sufixo }: { valor: string; sufixo: string }) {
-  return valor ? <div className="cv-price">{valor} <small>{sufixo}</small></div> : <div className="cv-price">Grátis <small>nesta fase de lançamento</small></div>;
+  return valor ? <div className="cv-price">{valor} <small>{sufixo}</small></div> : <div className="cv-price">Em breve <small>preço no lançamento</small></div>;
 }
 
 function Comprar({ plano, vende, cls }: { plano: string; vende: boolean; cls: string }) {
-  if (!vende) return <a className={`cv-btn ${cls}`} href={lerHref("alienista")}>Começar agora</a>;
+  if (!vende) return <a className={`cv-btn ${cls}`} href={lerHref("alienista")}>Experimentar O Alienista</a>;
   return <form method="post" action="/api/pagamento/criar"><input type="hidden" name="plano" value={plano} /><button className={`cv-btn ${cls}`} type="submit">Comprar</button></form>;
 }
 
