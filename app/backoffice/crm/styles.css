@@ -12,14 +12,14 @@
 .crm-summary span { padding:12px 15px; border-radius:12px; background:#f6f6f6; }
 .crm-class-members { display:grid; gap:5px; margin-top:8px; font-size:.9rem; }
 .crm-class-members form { display:flex; justify-content:space-between; gap:12px; }
-.crm-class-members button { border:0; background:transparent; color:#e8590c; cursor:pointer; text-decoration:underline; }
+.crm-class-members button { border:0; background:transparent; color:#8a6a00; cursor:pointer; text-decoration:underline; }
 .admin-site-header nav { white-space:nowrap; }
 .crm-workspace { display:grid; grid-template-columns:238px minmax(0,1fr); min-height:100vh; background:#f2f2f2; }
 .crm-workspace-main { min-width:0; }
 .crm-workspace-main .content { width:min(100% - 48px,1180px); }
 .crm-sidebar { position:sticky; top:0; height:100vh; overflow-y:auto; padding:28px 14px; background:#242424; color:#ffffff; }
 .crm-sidebar-title { margin:0 12px 32px; font-size:1.3rem; font-weight:900; letter-spacing:-.04em; }
-.crm-sidebar-title span { color:#f59f6b; }
+.crm-sidebar-title span { color:#ffe066; }
 .crm-sidebar nav,.crm-sidebar-group { display:grid; gap:5px; }
 .crm-sidebar-group { margin-bottom:22px; }
 .crm-sidebar-group>strong { margin:0 12px 6px; color:#c0c0c0; font-size:.71rem; letter-spacing:.09em; text-transform:uppercase; }
@@ -41,11 +41,11 @@
 .crm-sidebar { background:#292929; }
 .crm-sidebar-top { display:flex; align-items:flex-start; gap:8px; margin-bottom:28px; }
 .crm-sidebar-title { margin:0 8px; font-size:1.3rem; }
-.crm-sidebar-title span { display:block; margin-top:5px; color:#fdebdf; font-size:.73rem; letter-spacing:.02em; }
+.crm-sidebar-title span { display:block; margin-top:5px; color:#fff6cc; font-size:.73rem; letter-spacing:.02em; }
 .crm-menu-toggle { flex-shrink:0; padding:7px; border:1px solid #585858; border-radius:8px; background:transparent; color:#ffffff; cursor:pointer; }
 .crm-sidebar a { display:flex; align-items:center; gap:10px; }
-.crm-sidebar a[aria-current="page"] { background:#e8590c; }
-.crm-sidebar a:focus-visible,.crm-menu-toggle:focus-visible { outline:3px solid #f59f6b; outline-offset:3px; }
+.crm-sidebar a[aria-current="page"] { background:#ffd000; }
+.crm-sidebar a:focus-visible,.crm-menu-toggle:focus-visible { outline:3px solid #ffe066; outline-offset:3px; }
 .crm-workspace:has(.crm-sidebar-collapsed) { grid-template-columns:76px minmax(0,1fr); }
 .crm-sidebar-collapsed .crm-sidebar-title,.crm-sidebar-collapsed .crm-sidebar-group>strong,.crm-sidebar-collapsed a span { display:none; }
 .crm-sidebar-collapsed .crm-sidebar-top { justify-content:center; }

@@ -9,7 +9,7 @@ export default function ApplicationError({ reset }: { error: Error & { digest?: 
     <section style={{ maxWidth: 520, background: "white", padding: 32, borderRadius: 18 }} role="alert">
       <h1 style={{ marginTop: 0 }}>Não foi possível abrir esta página.</h1>
       <p>Seu acesso pode já estar ativo. Tente abrir o painel novamente.</p>
-      <button onClick={reset} style={{ padding: "12px 18px", border: 0, borderRadius: 9, background: "#e8590c", color: "white", cursor: "pointer" }}>Tentar novamente</button>
+      <button onClick={reset} style={{ padding: "12px 18px", border: 0, borderRadius: 9, background: "#ffd000", color: "#1a1a1a", cursor: "pointer" }}>Tentar novamente</button>
       <p><a href={crm ? "/backoffice" : "/"}>{crm ? "Abrir o CRM" : "Voltar ao início"}</a></p>
     </section>
   </main>;

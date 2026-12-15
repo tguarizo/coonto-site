@@ -53,7 +53,7 @@ export default function Home() {
       </div>
     </div></section>
 
-    <section className="cv-sec-tight"><div className="cv-wrap"><div className="cv-cta" style={{ background: "#e8590c", marginBottom: 20 }}><div><h2>Você fala com quem vai prestar vestibular?</h2><p>Criadores de conteúdo, professores com audiência e representantes podem ser parceiros do Coonto.</p></div><div className="cv-actions" style={{ marginTop: 0 }}><a className="cv-btn cv-btn-main" style={{ background: "#1a1a1a" }} href="/parceiros">Ser parceiro</a></div></div><div className="cv-cta">
+    <section className="cv-sec-tight"><div className="cv-wrap"><div className="cv-cta cv-cta-yellow" style={{ background: "#ffd000", marginBottom: 20 }}><div><h2>Você fala com quem vai prestar vestibular?</h2><p>Criadores de conteúdo, professores com audiência e representantes podem ser parceiros do Coonto.</p></div><div className="cv-actions" style={{ marginTop: 0 }}><a className="cv-btn cv-btn-main" style={{ background: "#1a1a1a", color: "#ffffff" }} href="/parceiros">Ser parceiro</a></div></div><div className="cv-cta">
       <div><h2>Licença Anual ou Passe Vestibular.</h2><p>Acesso a todas as obras do site. Escolas, redes e governo recebem proposta sob medida.</p></div>
       <div className="cv-actions" style={{ marginTop: 0 }}><a className="cv-btn cv-btn-main" href="/licencas">Ver licenças</a><a className="cv-btn cv-btn-line" href="/proposta">Solicitar proposta</a></div>
     </div></div></section>

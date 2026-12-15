@@ -33,6 +33,6 @@
   font: inherit;
   cursor: pointer;
 }
-.skip:focus-visible { outline: 3px solid #a63f06; outline-offset: 4px; }
+.skip:focus-visible { outline: 3px solid #1a1a1a; outline-offset: 4px; }
 @keyframes appear { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 @media (prefers-reduced-motion: reduce) { .brand { animation: none; } }

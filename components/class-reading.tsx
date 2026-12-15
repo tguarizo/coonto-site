@@ -5,7 +5,7 @@ const nomes: Record<string, string> = { confiar: "Confiar", questionar: "Questio
 function Barras({ itens }: { itens: { label: string; n: number }[] }) {
   const max = Math.max(1, ...itens.map(i => i.n));
   return <div style={{ display: "grid", gap: 8 }}>{itens.map(i => <div key={i.label} style={{ display: "grid", gridTemplateColumns: "180px 1fr 40px", gap: 10, alignItems: "center" }}>
-    <span>{i.label}</span><span style={{ height: 12, borderRadius: 6, background: "#eeeeee" }}><span style={{ display: "block", height: 12, borderRadius: 6, width: `${(i.n / max) * 100}%`, background: "#e8590c" }} /></span><strong>{i.n}</strong></div>)}</div>;
+    <span>{i.label}</span><span style={{ height: 12, borderRadius: 6, background: "#eeeeee" }}><span style={{ display: "block", height: 12, borderRadius: 6, width: `${(i.n / max) * 100}%`, background: "#ffd000" }} /></span><strong>{i.n}</strong></div>)}</div>;
 }
 
 export function ClassReadingCard({ name, data }: { name: string; data: ClassReading }) {

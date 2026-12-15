@@ -1,5 +1,5 @@
 /* Site novo (dez/2026) — páginas públicas. Prefixo cv- para não colidir com o CSS antigo. */
-.cv { --ink:#1a1a1a; --navy:#1a1a1a; --navy2:#2b2b2b; --blue:#c2470a; --cyan:#e8590c; --coral:#e8590c; --coral-soft:#f59f6b; --mint:#c9a227; --gold:#ffd43b; --paper:#f7f7f7; --muted:#5f5f5f; --line:#e2e2e2;
+.cv { --ink:#1a1a1a; --navy:#1a1a1a; --navy2:#2b2b2b; --blue:#1a1a1a; --cyan:#ffd000; --coral:#ffd000; --coral-soft:#ffe066; --mint:#c9a227; --gold:#ffd43b; --paper:#f7f7f7; --muted:#5f5f5f; --line:#e2e2e2;
   background:var(--paper); color:var(--ink); min-height:100vh; font-family:Inter,"Segoe UI",Arial,sans-serif; }
 .cv img { max-width:100%; display:block; }
 .cv-wrap { width:min(1160px,calc(100% - 40px)); margin:0 auto; }
@@ -33,8 +33,8 @@
 /* botões */
 .cv-btn { display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:50px; padding:0 24px; border-radius:999px; font-weight:850; border:0; cursor:pointer; transition:transform .15s ease,background .15s ease; text-align:center; }
 .cv-btn:hover { transform:translateY(-2px); }
-.cv-btn-main { background:var(--coral); color:#ffffff; }
-.cv-btn-main:hover { background:#c94c09; }
+.cv-btn-main { background:var(--coral); color:#1a1a1a; }
+.cv-btn-main:hover { background:#e6bb00; }
 .cv-btn-blue { background:var(--blue); color:#ffffff; }
 .cv-btn-line { border:1.5px solid currentColor; background:transparent; }
 .cv-btn-small { min-height:40px; padding:0 18px; font-size:.9rem; }
@@ -43,7 +43,7 @@
 /* hero */
 .cv-hero { position:relative; overflow:hidden; }
 .cv-hero-in { display:grid; grid-template-columns:1.05fr .95fr; gap:48px; align-items:center; padding:72px 0 84px; }
-.cv-hero h1 em { font-style:normal; color:var(--coral); }
+.cv-hero h1 em { font-style:normal; color:var(--ink); background:#ffd000; padding:0 .12em; -webkit-box-decoration-break:clone; box-decoration-break:clone; }
 .cv-hero-art { position:relative; border-radius:26px; overflow:hidden; aspect-ratio:4/3.3; box-shadow:0 30px 80px rgba(0,0,0,.45); }
 .cv-hero-art img { width:100%; height:100%; object-fit:cover; }
 .cv-hero-art figcaption { position:absolute; inset:auto 0 0 0; padding:22px 24px; background:linear-gradient(transparent,rgba(23,23,23,.92)); color:#ffffff; }
@@ -70,9 +70,9 @@
 .cv-door:hover { transform:translateY(-4px); }
 .cv-door p { color:rgba(255,255,255,.82) !important; margin:0; flex:1; }
 .cv-door b { font-weight:850; }
-.cv-door-a { background:#e8590c; }
+.cv-door-a { background:#ffd000; color:#1a1a1a; } .cv-door-a p { color:#3d3200 !important; }
 .cv-door-b { background:#2b2b2b; }
-.cv-door-c { background:#c9a227; color:#1a1a1a; } .cv-door-c p { color:#3a3110 !important; }
+.cv-door-c { background:#ffffff; color:#1a1a1a; border:1.5px solid #1a1a1a; } .cv-door-c p { color:#4a4a4a !important; }
 .cv-door-d { background:#1a1a1a; }
 @media (max-width:980px){ .cv-doors{grid-template-columns:1fr 1fr} }
 @media (max-width:560px){ .cv-doors{grid-template-columns:1fr} }
@@ -101,7 +101,7 @@
 .cv-plans { display:grid; grid-template-columns:1fr 1fr; gap:20px; max-width:880px; }
 .cv-plan { background:#ffffff; border:1px solid var(--line); border-radius:24px; padding:32px; display:flex; flex-direction:column; gap:12px; }
 .cv-plan-hl { border:2px solid var(--coral); }
-.cv-plan-tag { align-self:flex-start; font-size:.72rem; font-weight:900; letter-spacing:.1em; text-transform:uppercase; background:#fdebdf; color:#a63f06; padding:6px 10px; border-radius:999px; }
+.cv-plan-tag { align-self:flex-start; font-size:.72rem; font-weight:900; letter-spacing:.1em; text-transform:uppercase; background:#fff6cc; color:#8a6a00; padding:6px 10px; border-radius:999px; }
 .cv-price { font-size:2.1rem; font-weight:900; letter-spacing:-.03em; }
 .cv-price small { font-size:.95rem; color:var(--muted); font-weight:650; letter-spacing:0; }
 .cv-plan .cv-list { margin:6px 0 10px; }
@@ -154,7 +154,7 @@
 .cv-corp { --coral:#c9a227; }
 .cv-corp .cv-btn-main { color:#1c1c1c; }
 .cv-corp .cv-btn-main:hover { background:#b38f1f; }
-.cv-corp .cv-hero h1 em { color:#9a7a12; }
+.cv-corp .cv-hero h1 em { color:#9a7a12; background:none; padding:0; }
 .cv-corp .cv-list li::before { background:var(--mint); }
 .cv-corp-badge { display:inline-block; margin-left:10px; padding:4px 10px; border-radius:999px; background:var(--mint); color:#1c1c1c; font-size:.72rem; font-weight:900; letter-spacing:.08em; vertical-align:middle; }
 .cv-ex::before { display:none !important; }
@@ -163,8 +163,8 @@
 /* Tema claro (em teste): as faixas escuras viram claras, com o roxo do logo nos detalhes */
 .cv-claro .cv-dark { background:#ffffff; color:var(--ink); }
 .cv-claro .cv-dark .cv-lead,.cv-claro .cv-dark p { color:var(--muted); }
-.cv-claro .cv-dark .cv-kicker { color:#c2470a; }
-.cv-claro .cv-hero h1 em { color:var(--coral); }
+.cv-claro .cv-dark .cv-kicker { color:var(--ink); }
+.cv-claro .cv-hero h1 em { color:var(--ink); background:#ffd000; }
 .cv-claro .cv-dark .cv-btn-line { color:var(--ink); }
 .cv-claro .cv-note { color:var(--muted) !important; }
 .cv-claro .cv-hero-art { box-shadow:0 30px 70px rgba(31,31,31,.22); }
@@ -173,14 +173,14 @@
 .cv-claro .cv-dark .cv-inst strong { color:var(--ink); }
 .cv-claro .cv-dark .cv-inst span { color:var(--muted); }
 .cv-claro .cv-dark .cv-facts span { background:#ffffff; border-color:var(--line); }
-.cv-claro .cv-dark .cv-door p { color:rgba(255,255,255,.85) !important; } .cv-claro .cv-dark .cv-door-c p { color:#3a3110 !important; }
+.cv-claro .cv-dark .cv-door p { color:rgba(255,255,255,.85) !important; } .cv-claro .cv-dark .cv-door-c p { color:#4a4a4a !important; } .cv-claro .cv-dark .cv-door-a p { color:#3d3200 !important; }
 .cv-claro .cv-head { background:rgba(255,255,255,.96); color:var(--ink); border-bottom-color:var(--line); }
 .cv-claro .cv-nav .cv-nav-soft { color:var(--muted); }
 .cv-claro .cv-menu summary { border-color:var(--line); }
 .cv-claro .cv-logo img { filter:none; }
 .cv-claro .cv-logo img { content:url(/images/coonto-logo-escuro.png); }
-.cv-claro .cv-nav a:hover,.cv-claro .cv-nav a[aria-current=page] { color:#c2470a; }
-.cv-claro.cv-corp .cv-hero h1 em { color:#9a7a12; }
+.cv-claro .cv-nav a:hover,.cv-claro .cv-nav a[aria-current=page] { color:#8a6a00; }
+.cv-claro.cv-corp .cv-hero h1 em { color:#9a7a12; background:none; padding:0; }
 .cv-claro.cv-corp .cv-dark .cv-kicker { color:#8a6d10; }
 .cv-claro.cv-corp .cv-ex { background:#2e2e2e !important; }
 
@@ -226,7 +226,7 @@
 .cv-hbars div { display:grid; grid-template-columns:1fr auto; gap:6px 10px; align-items:center; }
 .cv-hbars span { grid-column:1 / -1; font-size:.86rem; color:#d3d3d3; line-height:1.35; }
 .cv-hbars i { display:block; height:10px; border-radius:6px; background:#363636; overflow:hidden; }
-.cv-hbars u { display:block; height:100%; background:#e8590c; text-decoration:none; border-radius:6px; }
+.cv-hbars u { display:block; height:100%; background:#ffd000; text-decoration:none; border-radius:6px; }
 .cv-hbars b { font-size:.85rem; color:#ffffff; }
 .cv-cols { display:grid; grid-template-columns:1fr 1fr; gap:12px; flex:1; min-height:170px; }
 .cv-cols > div { display:flex; flex-direction:column; }
@@ -234,7 +234,7 @@
 .cv-colpair { flex:1; display:flex; align-items:flex-end; justify-content:center; gap:8px; border-bottom:1px solid #4a4a4a; }
 .cv-colpair span { width:34px; border-radius:8px 8px 0 0; position:relative; }
 .cv-colpair b { position:absolute; top:-20px; left:50%; transform:translateX(-50%); font-size:.78rem; color:#ffffff; }
-.cv-c0 { background:#8a8a8a; } .cv-c1 { background:#c9a227; } .cv-c2 { background:#e8590c; }
+.cv-c0 { background:#8a8a8a; } .cv-c1 { background:#c9a227; } .cv-c2 { background:#ffd000; }
 .cv-viz-note { font-size:.8rem!important; color:#d3d3d3; display:flex; align-items:center; gap:6px; }
 .cv-dot { display:inline-block; width:10px; height:10px; border-radius:3px; margin-left:6px; }
 @media (max-width:980px){ .cv-viz{grid-template-columns:1fr 1fr} }
@@ -259,3 +259,7 @@
 @media (max-width:620px){ .cv-prog,.cv-prog-time{grid-template-columns:1fr} }
 .cv-claro.cv-corp .cv-logo img { content:url(/images/coonto-logo-escuro-corp.png); }
 .cv-corp .cv-foot img { content:url(/images/coonto-logo-corp.png); }
+
+/* Literatura (paleta E): marcador amarelo antes dos títulos pequenos */
+.cv:not(.cv-corp) .cv-kicker::before { content:""; display:inline-block; width:.8em; height:.8em; background:#ffd000; margin-right:.55em; vertical-align:-.05em; }
+.cv-cta-yellow h2 { color:#1a1a1a; } .cv-cta-yellow p { color:#3d3200 !important; }
