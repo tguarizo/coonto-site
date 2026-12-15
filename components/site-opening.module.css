@@ -8,8 +8,8 @@
   margin: 0;
   padding: 24px;
   border: 0;
-  background: #faf8f4;
-  color: #172033;
+  background: #f7f7f7;
+  color: #292929;
 }
 
 .opening[open] {
@@ -18,7 +18,7 @@
   justify-content: center;
 }
 
-.opening::backdrop { background: #faf8f4; }
+.opening::backdrop { background: #f7f7f7; }
 .brand { text-align: center; animation: appear 450ms ease-out both; }
 .brand img { display: block; width: min(320px, 70vw); height: auto; margin: 0 auto; }
 .brand p { margin: 20px 0 0; font-size: clamp(.85rem, 3vw, 1.1rem); line-height: 1.5; }
@@ -33,6 +33,6 @@
   font: inherit;
   cursor: pointer;
 }
-.skip:focus-visible { outline: 3px solid #16838d; outline-offset: 4px; }
+.skip:focus-visible { outline: 3px solid #a63f06; outline-offset: 4px; }
 @keyframes appear { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 @media (prefers-reduced-motion: reduce) { .brand { animation: none; } }

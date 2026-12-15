@@ -23,9 +23,9 @@ export async function CrmPanel() {
       {leitura.endings.map(e => <p key={e.work + e.ending} style={{ margin: "4px 0" }}><strong>{e.n}</strong> · {obraNome[e.work] || e.work} · {e.title || e.ending}</p>)}</article>}
     <article className="dashboard-card"><div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}><h2 style={{ margin: 0 }}>Funil de propostas</h2><a href="/backoffice/propostas">Abrir propostas →</a></div>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(5,minmax(0,1fr))", gap: 12, marginTop: 14 }}>
-        {etapas.map(([k, v]) => { const itens = props.rows.filter(r => r.status === k); return <div key={k} style={{ background: "#f4f6fb", borderRadius: 14, padding: 12, minHeight: 120 }}>
+        {etapas.map(([k, v]) => { const itens = props.rows.filter(r => r.status === k); return <div key={k} style={{ background: "#f8f8f8", borderRadius: 14, padding: 12, minHeight: 120 }}>
           <strong>{v}</strong> <span>({itens.length})</span><br /><small>{pessoas(k)} alunos/pessoas</small>
-          <div style={{ display: "grid", gap: 6, marginTop: 10 }}>{itens.slice(0, 6).map(r => <a key={r.id} href={`/backoffice/propostas?etapa=${k}`} style={{ background: "#fff", borderRadius: 10, padding: "8px 10px", fontSize: ".85rem", border: "1px solid #dde3ef" }}>{r.organization}<br /><small>{r.line === "corporate" ? "Corporate" : r.kind}{r.people ? ` · ${r.people}` : ""}</small></a>)}</div>
+          <div style={{ display: "grid", gap: 6, marginTop: 10 }}>{itens.slice(0, 6).map(r => <a key={r.id} href={`/backoffice/propostas?etapa=${k}`} style={{ background: "#ffffff", borderRadius: 10, padding: "8px 10px", fontSize: ".85rem", border: "1px solid #e6e6e6" }}>{r.organization}<br /><small>{r.line === "corporate" ? "Corporate" : r.kind}{r.people ? ` · ${r.people}` : ""}</small></a>)}</div>
         </div>; })}
       </div></article>
   </section>;

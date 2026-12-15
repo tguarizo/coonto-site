@@ -33,7 +33,7 @@ export default async function Licencas({ searchParams }: { searchParams: Promise
       {venda === "erro" && <p className="cv-lead" role="alert">Não foi possível abrir o pagamento agora. Tente de novo em alguns minutos.</p>}
       {venda === "indisponivel" && <p className="cv-lead" role="alert">Esta licença ainda não está à venda.</p>}
       <div className="cv-plans">
-        <div className="cv-plan"><span className="cv-plan-tag" style={{ background: "#eaf0ff", color: "#2454ff" }}>Anual</span><h3>12 meses de Coonto</h3>
+        <div className="cv-plan"><span className="cv-plan-tag" style={{ background: "#fdebdf", color: "#e8590c" }}>Anual</span><h3>12 meses de Coonto</h3>
           <Preco valor={precoAnual} sufixo="por ano" />
           <ul className="cv-list"><li>Todas as obras do site</li><li>Obras novas entram sem custo extra</li><li>Celular, tablet e computador</li></ul>
           <Comprar plano="anual" vende={vAnual} cls="cv-btn-blue" /></div>
@@ -52,7 +52,7 @@ export default async function Licencas({ searchParams }: { searchParams: Promise
         <div><strong>Rede</strong><span>Várias escolas</span></div><div><strong>Governo</strong><span>Secretarias</span></div>
       </div>
     </div></section>
-    <section className="cv-sec-tight"><div className="cv-wrap"><p className="cv-lead">Empresas: o Coonto Corporate tem proposta própria. <a href="/corporate" style={{ color: "#2454ff", fontWeight: 800 }}>Conhecer o Coonto Corporate →</a></p></div></section>
+    <section className="cv-sec-tight"><div className="cv-wrap"><p className="cv-lead">Empresas: o Coonto Corporate tem proposta própria. <a href="/corporate" style={{ color: "#e8590c", fontWeight: 800 }}>Conhecer o Coonto Corporate →</a></p></div></section>
     <CvFooter />
   </main>;
 }
