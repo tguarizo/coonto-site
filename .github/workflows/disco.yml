@@ -1,0 +1,25 @@
+name: Verificar disco do servidor (somente leitura)
+on:
+  workflow_dispatch:
+jobs:
+  disco:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Medir uso do disco
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SERVER_USER: ${{ secrets.SERVER_USER }}
+          SERVER_HOST: ${{ secrets.SERVER_HOST }}
+        run: |
+          mkdir -p ~/.ssh
+          echo "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/id_rsa
+          chmod 600 ~/.ssh/id_rsa
+          ssh-keyscan -H "$SERVER_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+          ssh -o StrictHostKeyChecking=no ${SERVER_USER}@${SERVER_HOST} 'set +e
+            echo "=== DISCO"; df -h / /opt 2>/dev/null | sort -u
+            echo "=== MEMORIA"; free -h
+            echo "=== /opt/coonto"; sudo du -sh /opt/coonto/* 2>/dev/null | sort -h
+            echo "=== BACKUPS"; for d in /opt/coonto/*/backups; do echo "$d: $(sudo ls $d 2>/dev/null | wc -l) arquivos, $(sudo du -sh $d 2>/dev/null | cut -f1)"; done
+            echo "=== DOCKER"; sudo docker system df 2>/dev/null
+            echo "=== MAIORES PASTAS"; sudo du -xh --max-depth=2 / 2>/dev/null | sort -h | tail -15
+            echo "=== LOGS"; sudo du -sh /var/log 2>/dev/null; sudo journalctl --disk-usage 2>/dev/null'
