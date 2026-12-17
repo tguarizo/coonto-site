@@ -1,0 +1,45 @@
+name: Manutencao do disco do servidor
+# Todo dia confere o disco. Se o uso passar do limite, limpa o que e seguro limpar.
+# Se, mesmo depois da limpeza, continuar alto, o workflow falha e o GitHub manda e-mail ao dono do repositorio.
+on:
+  schedule:
+    - cron: "13 9 * * *"   # 06:13 em Brasilia
+  workflow_dispatch:
+    inputs:
+      forcar:
+        description: "Limpar agora, mesmo abaixo do limite"
+        type: boolean
+        default: false
+env:
+  LIMPAR_A_PARTIR: "70"   # % de uso que dispara a limpeza
+  ALERTAR_A_PARTIR: "80"  # % de uso, depois da limpeza, que dispara o alerta
+jobs:
+  disco:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Conferir e limpar
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SERVER_USER: ${{ secrets.SERVER_USER }}
+          SERVER_HOST: ${{ secrets.SERVER_HOST }}
+          FORCAR: ${{ inputs.forcar || false }}
+        run: |
+          mkdir -p ~/.ssh
+          echo "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/id_rsa
+          chmod 600 ~/.ssh/id_rsa
+          ssh-keyscan -H "$SERVER_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+          ssh -o StrictHostKeyChecking=no ${SERVER_USER}@${SERVER_HOST} "FORCAR=$FORCAR LIMPAR=$LIMPAR_A_PARTIR ALERTAR=$ALERTAR_A_PARTIR bash -s" <<'REMOTO'
+          uso(){ df --output=pcent / | tail -1 | tr -dc 0-9; }
+          antes=$(uso); echo "Uso do disco antes: ${antes}%"; df -h /
+          if [ "$antes" -ge "$LIMPAR" ] || [ "$FORCAR" = "true" ]; then
+            echo "=== Limpando"
+            sudo docker builder prune -af                         # cache de montagem
+            sudo docker image prune -af --filter "until=720h"     # imagens sem uso ha mais de 30 dias
+            sudo journalctl --vacuum-time=30d                      # logs do sistema com mais de 30 dias
+            for d in /opt/coonto/*/backups; do sudo find "$d" -name '*.sql.gz' -mtime +30 -delete 2>/dev/null; done  # backups do banco com mais de 30 dias
+          else
+            echo "Abaixo de ${LIMPAR}%: nada a limpar."
+          fi
+          depois=$(uso); echo "Uso do disco depois: ${depois}%"; df -h /; sudo docker system df
+          if [ "$depois" -ge "$ALERTAR" ]; then echo "ALERTA: disco em ${depois}% mesmo depois da limpeza. Hora de aumentar o disco."; exit 1; fi
+          REMOTO
