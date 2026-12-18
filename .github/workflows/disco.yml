@@ -16,7 +16,7 @@ jobs:
           chmod 600 ~/.ssh/id_rsa
           ssh-keyscan -H "$SERVER_HOST" >> ~/.ssh/known_hosts 2>/dev/null
           ssh -o StrictHostKeyChecking=no ${SERVER_USER}@${SERVER_HOST} 'set +e
-            echo "=== DISCO"; df -h / /opt 2>/dev/null | sort -u
+            echo "=== DISCO"; df -hT / ; echo "=== PARTICOES"; lsblk -o NAME,SIZE,TYPE,FSTYPE,MOUNTPOINT; sudo fdisk -l 2>/dev/null | grep -E "^Disk /dev|^/dev|Disklabel"; command -v growpart || echo "sem growpart"
             echo "=== MEMORIA"; free -h
             echo "=== /opt/coonto"; sudo du -sh /opt/coonto/* 2>/dev/null | sort -h
             echo "=== BACKUPS"; for d in /opt/coonto/*/backups; do echo "$d: $(sudo ls $d 2>/dev/null | wc -l) arquivos, $(sudo du -sh $d 2>/dev/null | cut -f1)"; done
