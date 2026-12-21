@@ -21,7 +21,7 @@ export async function CvHeader({ atual = "", corporate = false }: { atual?: stri
     : links;
   const corpDomain = process.env.CORPORATE_DOMAIN, mainDomain = process.env.DOMAIN;
   const outro = corporate
-    ? { href: mainDomain ? `https://${mainDomain}/` : "/", label: "Coonto para leitura" }
+    ? { href: mainDomain ? `https://${mainDomain}/` : "/", label: "Coonto Educacional" }
     : { href: corpDomain ? `https://${corpDomain}/` : "/corporate", label: "Para empresas" };
   if (corporate && mainDomain) conta.href = `https://${mainDomain}${conta.href}`;
   return <header className="cv-head"><div className="cv-wrap cv-head-in">

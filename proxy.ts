@@ -14,11 +14,13 @@ export function proxy(request: NextRequest) {
   const corp = corporateDomain(), main = mainDomain();
   if (corp && host === corp) {
     if (path === "/") { const url = request.nextUrl.clone(); url.pathname = "/corporate"; return NextResponse.rewrite(url); }
+    if (path === "/experimentar") { const url = request.nextUrl.clone(); url.pathname = "/corporate/experimentar"; return NextResponse.rewrite(url); }
     if (path === "/nr-1") { const url = request.nextUrl.clone(); url.pathname = "/corporate/nr-1"; return NextResponse.rewrite(url); }
     if (doCorporate.some(p => path === p || path.startsWith(p + "/") || path.startsWith(p + "."))) return NextResponse.next();
     if (main) return NextResponse.redirect(`https://${main}${path}${request.nextUrl.search}`, 307);
   }
   if (corp && main && host === main && path === "/corporate") return NextResponse.redirect(`https://${corp}/`, 307);
+  if (corp && main && host === main && path === "/corporate/experimentar") return NextResponse.redirect(`https://${corp}/experimentar`, 307);
   if (corp && main && host === main && path === "/corporate/nr-1") return NextResponse.redirect(`https://${corp}/nr-1`, 307);
   return NextResponse.next();
 }

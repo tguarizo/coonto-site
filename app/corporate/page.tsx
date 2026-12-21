@@ -1,7 +1,6 @@
 import { CvHeader } from "@/components/cv-header";
 import { CvFooter } from "@/components/cv-footer";
 import { ProposalForm } from "@/components/proposal-form";
-import { lerHref } from "@/lib/site";
 
 export const metadata = { title: "Coonto Corporate — os clássicos já viveram o seu dilema", description: "Seus líderes vivem uma obra clássica, decidem no lugar dos personagens e praticam no trabalho. Um ciclo de 35 dias com o retrato do grupo e relatório final." };
 
@@ -13,12 +12,13 @@ const obras = [
 
 export default function Corporate() {
   const nr1 = process.env.CORPORATE_DOMAIN ? "/nr-1" : "/corporate/nr-1";
+  const exp = process.env.CORPORATE_DOMAIN ? "/experimentar" : "/corporate/experimentar";
   return <main className="cv cv-corp cv-claro">
     <CvHeader corporate />
     <section className="cv-hero cv-dark"><div className="cv-wrap cv-hero-in">
       <div><p className="cv-kicker">Coonto Corporate · para líderes</p><h1>Os clássicos já viveram <em>o seu dilema.</em></h1>
         <p className="cv-lead" style={{ marginTop: 24 }}>Seus líderes vivem uma obra clássica completa e decidem no lugar dos personagens. Depois, três práticas curtas levam o que viram para o trabalho. A empresa recebe o retrato de como o grupo decide, sem identificar ninguém. Tudo on-line.</p>
-        <div className="cv-actions"><a className="cv-btn cv-btn-main" href="#proposta">Solicitar proposta</a><a className="cv-btn cv-btn-line" href={lerHref("lideranca")}>Experimentar O Alienista</a></div>
+        <div className="cv-actions"><a className="cv-btn cv-btn-main" href="#proposta">Solicitar proposta</a><a className="cv-btn cv-btn-line" href={exp}>Experimentar O Alienista</a></div>
         <p className="cv-note">Um ciclo de 35 dias: cerca de 2 horas de obra, em sessões, e três práticas de 5 minutos.</p></div>
       <figure className="cv-hero-art"><img src="/ler/img/alienista/u_s21.jpg" alt="O doutor Bacamarte diante da vila de Itaguaí" />
         <figcaption><strong>Quem decide o que é normal?</strong><span>O Alienista, de Machado de Assis</span></figcaption></figure>
@@ -63,7 +63,7 @@ export default function Corporate() {
         {obras.map(o => <article className={`cv-work${o.img ? "" : " cv-work-soon"}`} key={o.titulo}>
           {o.img && <img src={o.img} alt="" />}
           <div className="cv-work-body"><span className="cv-kicker">{o.status} · {o.autor}</span><h3>{o.titulo}</h3><p>{o.tema}</p>
-            {o.img && <div className="cv-actions" style={{ marginTop: 8 }}><a className="cv-btn cv-btn-main cv-btn-small" href={lerHref("lideranca")}>Experimentar</a></div>}</div></article>)}
+            {o.img && <div className="cv-actions" style={{ marginTop: 8 }}><a className="cv-btn cv-btn-main cv-btn-small" href={exp}>Experimentar</a></div>}</div></article>)}
       </div>
     </div></section>
 
@@ -89,7 +89,7 @@ export default function Corporate() {
           <div className="cv-hbars"><div><span>obra</span><i><u style={{ width: "100%" }} /></i><b>9</b></div><div><span>práticas</span><i><u style={{ width: "89%" }} /></i><b>8</b></div></div></div>
       </div>
       <p className="cv-fine">Exemplo com dados ilustrativos de um grupo de 9 líderes. Cada organização recebe o retrato e o relatório final, com nota técnica e referências, em PDF. Não é diagnóstico nem avaliação individual.</p>
-      <div className="cv-actions" style={{ marginTop: 18 }}><a className="cv-btn cv-btn-main" href={lerHref("lideranca")}>Experimentar e ver o relatório</a></div>
+      <div className="cv-actions" style={{ marginTop: 18 }}><a className="cv-btn cv-btn-main" href={exp}>Experimentar e ver o relatório</a></div>
     </div></section>
 
     <section className="cv-sec"><div className="cv-wrap">
