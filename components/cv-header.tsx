@@ -17,7 +17,7 @@ export async function CvHeader({ atual = "", corporate = false }: { atual?: stri
   const user = await getCurrentUser().catch(() => null);
   let conta = user ? { href: "/ambientes", label: "Minha área" } : { href: "/login?return_to=%2Fambientes", label: "Entrar" };
   const nav = corporate
-    ? [{ href: ancora("#como"), label: "Como funciona" }, { href: ancora("#relatorio"), label: "Relatório" }, { href: ancora("#exemplo"), label: "Obras" }, { href: ancora("#formatos"), label: "Formatos" }, { href: nr1Href, label: "NR-1" }]
+    ? [{ href: ancora("#como"), label: "Como funciona" }, { href: ancora("#relatorio"), label: "Relatório" }, { href: ancora("#exemplo"), label: "Obras" }, { href: ancora("#formatos"), label: "O ciclo" }, { href: ancora("#faq"), label: "Perguntas" }, { href: nr1Href, label: "NR-1" }]
     : links;
   const corpDomain = process.env.CORPORATE_DOMAIN, mainDomain = process.env.DOMAIN;
   const outro = corporate

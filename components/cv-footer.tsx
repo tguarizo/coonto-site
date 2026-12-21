@@ -10,7 +10,7 @@ export function CvFooter({ linha = "literatura", foraDaLanding = false }: { linh
   return <footer className="cv-foot"><div className="cv-wrap">
     {corp ? <div className="cv-foot-in">
       <div><img src="/images/coonto-logo.png" alt="Coonto" /><p>Coonto Corporate: clássicos da literatura para desenvolver líderes. Ler, decidir e conversar.</p></div>
-      <div><strong>Corporate</strong><a href={a("#como")}>Como funciona</a><a href={a("#relatorio")}>O que a organização recebe</a><a href={a("#exemplo")}>As obras</a><a href={a("#formatos")}>Formatos</a><a href={nr1}>Coonto e a NR-1</a></div>
+      <div><strong>Corporate</strong><a href={a("#como")}>Como funciona</a><a href={a("#relatorio")}>O que a organização recebe</a><a href={a("#exemplo")}>As obras</a><a href={a("#formatos")}>O ciclo de 35 dias</a><a href={a("#faq")}>Perguntas frequentes</a><a href={nr1}>Coonto e a NR-1</a></div>
       <div><strong>Começar</strong><a href="/ler/corporate.html?obra=lideranca">Experimentar O Alienista</a><a href={a("#proposta")}>Solicitar proposta</a><a href={`${m}/`}>Coonto para leitura</a></div>
       {contato}
     </div> : <div className="cv-foot-in">
