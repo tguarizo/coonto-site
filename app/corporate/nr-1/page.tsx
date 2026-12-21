@@ -17,6 +17,7 @@ export default function Nr1() {
       <p className="cv-kicker">NR-1 · Riscos psicossociais</p>
       <h1>A NR-1 pede medidas. <em>Seus líderes são uma delas.</em></h1>
       <p>O Coonto é a parte de capacitação de líderes do seu plano de ação: segurança psicológica, voz da equipe e uso responsável da autoridade, vividos numa obra literária, não numa palestra.</p>
+      <div className="cv-actions" style={{ marginTop: 28 }}><a className="cv-btn cv-btn-main" href="/corporate/coonto-nr1.pdf" download>Baixar o PDF (4 páginas)</a><a className="cv-btn cv-btn-line" href={proposta} style={{ color: "#ffffff" }}>Solicitar proposta</a></div>
       <div className="nr1-stats">
         <div><b>26/05/2026</b><span>Riscos psicossociais passam a fazer parte do GRO/PGR</span></div>
         <div><b>35 dias</b><span>Um ciclo completo, do retrato inicial ao relatório final</span></div>
@@ -94,7 +95,7 @@ export default function Nr1() {
     <section className="nr1-sec nr1-cinza"><div className="cv-wrap" style={{ display: "flex", flexWrap: "wrap", gap: 28, justifyContent: "space-between", alignItems: "center" }}>
       <div style={{ flex: "1 1 520px" }}><h2 style={{ fontSize: "clamp(1.7rem,3vw,2.4rem)" }}>Vamos colocar seus líderes no plano?</h2>
         <p style={{ color: "var(--muted)", margin: "10px 0 0" }}>Turmas a partir de 6 líderes. A pessoa responsável pode viver a obra antes da turma, sem custo.</p></div>
-      <a className="cv-btn cv-btn-main" href={proposta}>Solicitar proposta</a>
+      <div className="cv-actions" style={{ marginTop: 0 }}><a className="cv-btn cv-btn-line" href="/corporate/coonto-nr1.pdf" download>Baixar o PDF</a><a className="cv-btn cv-btn-main" href={proposta}>Solicitar proposta</a></div>
     </div></section>
 
     <section style={{ padding: "28px 0", background: "#ffffff", borderTop: "1px solid #e0e0e0" }}><div className="cv-wrap">
