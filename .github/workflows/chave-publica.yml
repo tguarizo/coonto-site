@@ -1,0 +1,21 @@
+name: Chave pública do deploy (somente leitura)
+
+# Mostra a chave PÚBLICA correspondente à chave de deploy guardada nos Secrets,
+# para cadastrar em servidores novos. A chave privada nunca é impressa.
+on:
+  workflow_dispatch:
+
+jobs:
+  publica:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Derivar a chave pública
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+        run: |
+          umask 077
+          printf '%s\n' "$SSH_PRIVATE_KEY" > k
+          echo "CHAVE PUBLICA:"
+          ssh-keygen -y -f k | sed 's/$/ coonto-deploy/'
+          ssh-keygen -l -f <(ssh-keygen -y -f k)
+          rm -f k
