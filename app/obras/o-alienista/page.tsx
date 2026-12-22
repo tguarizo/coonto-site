@@ -1,13 +1,17 @@
+import { seo, urlPublica } from "@/lib/seo";
+import { JsonLd } from "@/components/json-ld";
 import { CvHeader } from "@/components/cv-header";
 import { CvFooter } from "@/components/cv-footer";
 import { obras, lerHref } from "@/lib/site";
 
-export const metadata = { title: "O Alienista, de Machado de Assis — Coonto" };
+export const metadata = seo({ linha: "literatura", caminho: "/obras/o-alienista", titulo: "O Alienista, de Machado de Assis — Coonto", descricao: "Viva O Alienista em história interativa: Itaguaí, a Casa Verde e o doutor Simão Bacamarte, com os trechos originais de Machado de Assis." });
 
 export default function Alienista() {
   const o = obras[0];
   const img = (f: string) => `/ler/img/alienista/${f}`;
   return <main className="cv cv-claro">
+    <JsonLd data={{ "@context": "https://schema.org", "@type": "Book", name: "O Alienista", author: { "@type": "Person", name: "Machado de Assis" }, datePublished: "1882", inLanguage: "pt-BR", url: urlPublica("literatura", "/obras/o-alienista"),
+      workExample: { "@type": "CreativeWork", name: "O Alienista no Coonto — história interativa", inLanguage: "pt-BR" } }} />
     <CvHeader atual="/obras" />
     <section className="cv-hero cv-dark"><div className="cv-wrap cv-hero-in">
       <div><p className="cv-kicker">{o.autor} · {o.ano}</p><h1>{o.titulo}</h1>

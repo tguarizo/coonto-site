@@ -1,9 +1,10 @@
+import { seo } from "@/lib/seo";
 import { CvHeader } from "@/components/cv-header";
 import { CvFooter } from "@/components/cv-footer";
 import { ProposalForm } from "@/components/proposal-form";
 import { lerHref } from "@/lib/site";
 
-export const metadata = { title: "Coonto para escolas, redes e governo" };
+export const metadata = seo({ linha: "literatura", caminho: "/escolas", titulo: "Coonto para escolas, redes e governo", descricao: "Clássicos da literatura em história interativa para a sala de aula: acompanhamento do professor, relatórios da turma e licenças institucionais." });
 
 export default function Escolas() {
   return <main className="cv cv-claro">

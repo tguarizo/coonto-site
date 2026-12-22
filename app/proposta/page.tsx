@@ -1,8 +1,9 @@
+import { seo } from "@/lib/seo";
 import { CvHeader } from "@/components/cv-header";
 import { CvFooter } from "@/components/cv-footer";
 import { ProposalForm } from "@/components/proposal-form";
 
-export const metadata = { title: "Solicitar proposta — Coonto" };
+export const metadata = seo({ linha: "literatura", caminho: "/proposta", titulo: "Solicitar proposta — Coonto", descricao: "Peça uma proposta do Coonto para a sua escola, rede de ensino ou órgão público." });
 type Kind = "sala" | "escola" | "rede" | "governo";
 
 export default async function Proposta({ searchParams }: { searchParams: Promise<{ tipo?: string }> }) {

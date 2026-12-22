@@ -1,11 +1,9 @@
+import { seo } from "@/lib/seo";
 import { CvHeader } from "@/components/cv-header";
 import { CvFooter } from "@/components/cv-footer";
 import { lerHref } from "@/lib/site";
 
-export const metadata = {
-  title: "Experimentar O Alienista — Coonto Corporate",
-  description: "Uma degustação de cerca de 15 minutos da edição Liderança de O Alienista, com 3 decisões e um relatório de exemplo no fim.",
-};
+export const metadata = seo({ linha: "corporate", caminho: "/experimentar", titulo: "Experimentar O Alienista — Coonto Corporate", descricao: "Uma degustação de cerca de 15 minutos da edição Liderança de O Alienista, com 3 decisões e um relatório de exemplo no fim." });
 
 export default function Experimentar() {
   const corp = process.env.CORPORATE_DOMAIN;

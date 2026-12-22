@@ -1,8 +1,9 @@
+import { seo } from "@/lib/seo";
 import { CvHeader } from "@/components/cv-header";
 import { CvFooter } from "@/components/cv-footer";
 import { lerHref } from "@/lib/site";
 
-export const metadata = { title: "Coonto para alunos — clássicos do vestibular de um jeito que fica" };
+export const metadata = seo({ linha: "literatura", caminho: "/alunos", titulo: "Coonto para alunos — clássicos do vestibular de um jeito que fica", descricao: "Entenda as obras do vestibular vivendo a história: você decide no lugar dos personagens e lê os trechos que caem na prova." });
 
 export default function Alunos() {
   return <main className="cv cv-claro">

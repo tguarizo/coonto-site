@@ -1,12 +1,17 @@
+import { seo, organizacao, urlPublica } from "@/lib/seo";
+import { JsonLd } from "@/components/json-ld";
 import { CvHeader } from "@/components/cv-header";
 import { CvFooter } from "@/components/cv-footer";
 import { obras, emProducao, lerHref, site } from "@/lib/site";
+
+export const metadata = seo({ linha: "literatura", caminho: "/", titulo: "Coonto — clássicos da literatura em forma de história interativa", descricao: "Você entra na trama, decide no lugar dos personagens e entende a obra. Clássicos como O Alienista, para alunos, professores e escolas." });
 
 export const dynamic = "force-dynamic";
 
 export default function Home() {
   const alienista = obras[0];
   return <main className="cv cv-claro">
+    <JsonLd data={[organizacao("literatura"), { "@context": "https://schema.org", "@type": "WebSite", name: "Coonto", url: urlPublica("literatura", "/"), inLanguage: "pt-BR" }]} />
     <CvHeader />
     <section className="cv-hero cv-dark"><div className="cv-wrap cv-hero-in">
       <div>

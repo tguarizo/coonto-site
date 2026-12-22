@@ -1,8 +1,9 @@
+import { seo } from "@/lib/seo";
 import { CvHeader } from "@/components/cv-header";
 import { CvFooter } from "@/components/cv-footer";
 import { CvPartnerForm } from "@/components/cv-partner-form";
 
-export const metadata = { title: "Parceiros do Coonto — criadores, professores e representantes" };
+export const metadata = seo({ linha: "literatura", caminho: "/parceiros", titulo: "Parceiros do Coonto — criadores, professores e representantes", descricao: "Crie, indique ou represente o Coonto: programa de parceiros para criadores, professores e representantes comerciais." });
 const roles = ["influenciador", "educador", "comercial", "curador"];
 
 export default async function Parceiros({ searchParams }: { searchParams: Promise<{ tipo?: string }> }) {

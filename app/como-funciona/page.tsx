@@ -1,8 +1,9 @@
+import { seo } from "@/lib/seo";
 import { CvHeader } from "@/components/cv-header";
 import { CvFooter } from "@/components/cv-footer";
 import { lerHref, site } from "@/lib/site";
 
-export const metadata = { title: "Como funciona o Coonto" };
+export const metadata = seo({ linha: "literatura", caminho: "/como-funciona", titulo: "Como funciona o Coonto", descricao: "A obra vira cenas com narração e vozes; nos momentos-chave, o leitor decide. Os trechos originais do autor aparecem na hora certa." });
 
 export default function ComoFunciona() {
   return <main className="cv cv-claro">

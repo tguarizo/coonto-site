@@ -1,16 +1,17 @@
+import { seo, organizacao, urlPublica } from "@/lib/seo";
+import { JsonLd } from "@/components/json-ld";
 import { CvHeader } from "@/components/cv-header";
 import { CvFooter } from "@/components/cv-footer";
 
-export const metadata = {
-  title: "Coonto e a NR-1 — capacitação de lideranças no plano de ação",
-  description: "Como o Coonto Corporate entra no plano de ação da NR-1 para riscos psicossociais: capacitação de líderes, evidência para o PGR e os limites do que fazemos.",
-};
+export const metadata = seo({ linha: "corporate", caminho: "/nr-1", titulo: "Coonto e a NR-1 — capacitação de lideranças no plano de ação", descricao: "Como o Coonto Corporate entra no plano de ação da NR-1 para riscos psicossociais: capacitação de líderes, evidência para o PGR e os limites do que fazemos.", imagem: "/corporate/og-nr1.jpg" });
 
 const X = () => <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2B2B2B" strokeWidth="2.4" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>;
 
 export default function Nr1() {
   const proposta = process.env.CORPORATE_DOMAIN ? "/#proposta" : "/corporate#proposta";
   return <main className="cv cv-corp cv-claro nr1">
+    <JsonLd data={[organizacao("corporate"), { "@context": "https://schema.org", "@type": "Article", headline: "Coonto e a NR-1: capacitação de lideranças no plano de ação", inLanguage: "pt-BR", url: urlPublica("corporate", "/nr-1"), dateModified: "2026-12-21", author: { "@type": "Organization", name: "Coonto" },
+      about: ["NR-1", "riscos psicossociais", "capacitação de lideranças", "segurança psicológica"] }]} />
     <CvHeader corporate atual={process.env.CORPORATE_DOMAIN ? "/nr-1" : "/corporate/nr-1"} />
 
     <section className="nr1-hero"><div className="cv-wrap">

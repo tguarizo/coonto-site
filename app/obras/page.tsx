@@ -1,8 +1,9 @@
+import { seo } from "@/lib/seo";
 import { CvHeader } from "@/components/cv-header";
 import { CvFooter } from "@/components/cv-footer";
 import { obras, emProducao, lerHref } from "@/lib/site";
 
-export const metadata = { title: "Obras — Coonto" };
+export const metadata = seo({ linha: "literatura", caminho: "/obras", titulo: "Obras — Coonto", descricao: "O catálogo de clássicos da literatura em forma de história interativa no Coonto." });
 
 export default function Obras() {
   return <main className="cv cv-claro">

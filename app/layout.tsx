@@ -6,6 +6,8 @@ import { WebMcpTools } from "@/components/webmcp-tools";
 import { PwaRegistrar } from "@/components/pwa-registrar";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(`https://${process.env.DOMAIN || "coonto.com"}`),
+  openGraph: { type: "website", locale: "pt_BR", siteName: "Coonto" },
   title: "Coonto — Você decide, a história responde.",
   description: "Clássicos da literatura em forma de história interativa: você entra na trama, decide e entende a obra para a prova.",
   icons: { icon: "/favicon.png", shortcut: "/favicon.png" },

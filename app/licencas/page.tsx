@@ -1,10 +1,11 @@
+import { seo } from "@/lib/seo";
 import { CvHeader } from "@/components/cv-header";
 import { CvFooter } from "@/components/cv-footer";
 import { licencas, passeFimTexto, lerHref } from "@/lib/site";
 import { listPlans, priceText, sellable, untilText } from "@/lib/plans";
 import { paymentProvider } from "@/lib/payments";
 
-export const metadata = { title: "Licenças do Coonto — Anual e Passe Vestibular" };
+export const metadata = seo({ linha: "literatura", caminho: "/licencas", titulo: "Licenças do Coonto — Anual e Passe Vestibular", descricao: "Escolha a Licença Anual ou o Passe Vestibular para ler os clássicos do Coonto no celular, tablet ou computador." });
 export const dynamic = "force-dynamic";
 
 function Preco({ valor, sufixo }: { valor: string; sufixo: string }) {

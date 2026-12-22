@@ -1,8 +1,10 @@
+import { seo, organizacao, urlPublica } from "@/lib/seo";
+import { JsonLd } from "@/components/json-ld";
 import { CvHeader } from "@/components/cv-header";
 import { CvFooter } from "@/components/cv-footer";
 import { ProposalForm } from "@/components/proposal-form";
 
-export const metadata = { title: "Coonto Corporate — os clássicos já viveram o seu dilema", description: "Seus líderes vivem uma obra clássica, decidem no lugar dos personagens e praticam no trabalho. Um ciclo de 35 dias com o retrato do grupo e relatório final." };
+export const metadata = seo({ linha: "corporate", caminho: "/", titulo: "Coonto Corporate — desenvolvimento de líderes com obras clássicas", descricao: "Seus líderes vivem uma obra clássica, decidem no lugar dos personagens e praticam no trabalho. Um ciclo de 35 dias com o retrato do grupo e relatório final." });
 
 const obras = [
   { titulo: "O Alienista", autor: "Machado de Assis", tema: "Poder, métricas e quem tem coragem de questionar", status: "Disponível", img: "/ler/img/alienista/Casa Verde ao entardecer.jpg" },
@@ -10,10 +12,74 @@ const obras = [
   { titulo: "Memórias de Martha", autor: "Júlia Lopes de Almeida", tema: "Mérito, oportunidade e quem fica para trás", status: "Em produção", img: "" },
 ];
 
+const FAQ: [string, string][] = [
+  [
+    "Vocês entregam um diagnóstico?",
+    "Não. Entregamos o retrato do grupo, no dia 11, e o relatório final, no dia 35. Eles mostram como os seus líderes decidem diante da autoridade, do silêncio e da voz da equipe, numa situação simulada. Não é diagnóstico psicológico nem avaliação individual."
+  ],
+  [
+    "O que a empresa recebe no fim do ciclo?",
+    "O relatório final, em PDF: participação, as posturas do grupo na obra e nas práticas, pontos de atenção, uma nota técnica com o método e as referências, uma seção para o PGR e a recomendação do próximo nível. Cada líder que concluir recebe um certificado com carga horária."
+  ],
+  [
+    "Consigo ver o resultado de cada líder?",
+    "Não. Você vê em que etapa cada um está e quem está atrasado, mas nunca o que cada pessoa respondeu. Os resultados são sempre do grupo, e nenhum dado aparece para grupos com menos de 5 pessoas. Cada líder vê o próprio perfil."
+  ],
+  [
+    "O que os líderes fazem depois da obra?",
+    "Três práticas, uma por semana, de cerca de 5 minutos cada. São situações de trabalho no mesmo formato da obra, escolhidas pela postura que mais apareceu nas decisões de cada um: custo do silêncio, confiança com acompanhamento ou questionar sem travar."
+  ],
+  [
+    "Quanto tempo meus líderes vão gastar?",
+    "Cerca de 2 horas na obra, em várias sessões ao longo de dez dias, e cerca de 15 minutos nas três práticas. Ninguém sai do trabalho."
+  ],
+  [
+    "Isso atende a NR-1?",
+    "O Coonto pode ser uma das medidas de capacitação de lideranças do seu plano de ação, e o relatório final traz uma seção pronta para o PGR. Ele não é uma avaliação de riscos psicossociais, não substitui o profissional de SST e, sozinho, não garante a conformidade."
+  ],
+  [
+    "Vocês garantem mudança de comportamento?",
+    "Não prometemos isso. O relatório final mostra o que se manteve e o que mudou entre a obra e as práticas, com o aviso de que não é garantia de mudança de comportamento."
+  ],
+  [
+    "Quantas pessoas cabem numa turma?",
+    "A partir de 6 líderes, com até 20 por turma recomendados. Acima disso, dividimos em turmas de 10 a 15."
+  ],
+  [
+    "Quanto custa?",
+    "O valor é por participante, com mínimo de 6, e a vaga da pessoa responsável não é cobrada. Enviamos a proposta com o valor para o tamanho da sua turma. O pagamento é por PIX ou boleto."
+  ],
+  [
+    "Eu, responsável, preciso viver a obra?",
+    "Não é obrigatório, mas recomendamos. Na proposta você escolhe: viver antes da turma, num link próprio que não entra no retrato, ou junto com os líderes."
+  ],
+  [
+    "Qual a diferença para um treinamento ou uma palestra?",
+    "Na palestra o líder ouve. No Coonto ele decide, vê a consequência e depois pratica em situações de trabalho. E a empresa recebe o retrato de como o grupo decide, o que uma palestra não entrega."
+  ],
+  [
+    "Precisa instalar alguma coisa?",
+    "Não. Cada líder recebe um link pessoal e usa no celular ou no computador."
+  ],
+  [
+    "E a LGPD?",
+    "Os dados ficam no Brasil e seguem a LGPD. Os participantes são informados no primeiro acesso de que a empresa vê só os resultados do grupo."
+  ],
+  [
+    "E depois dos 35 dias?",
+    "O relatório final recomenda a próxima obra para o ponto cego do grupo. Ela começa pelo menos um mês depois, com proposta própria e sem renovação automática."
+  ]
+];
+
 export default function Corporate() {
   const nr1 = process.env.CORPORATE_DOMAIN ? "/nr-1" : "/corporate/nr-1";
   const exp = process.env.CORPORATE_DOMAIN ? "/experimentar" : "/corporate/experimentar";
   return <main className="cv cv-corp cv-claro">
+    <JsonLd data={[organizacao("corporate"),
+      { "@context": "https://schema.org", "@type": "WebSite", name: "Coonto Corporate", url: urlPublica("corporate", "/"), inLanguage: "pt-BR" },
+      { "@context": "https://schema.org", "@type": "Service", name: "Coonto Corporate — ciclo de 35 dias", serviceType: "Desenvolvimento de lideranças", provider: { "@type": "Organization", name: "Coonto" }, areaServed: "BR", url: urlPublica("corporate", "/"),
+        description: "Cada líder vive uma obra clássica completa, decide no lugar dos personagens e faz três práticas em situações de trabalho. A empresa recebe o retrato do grupo no dia 11 e o relatório final no dia 35." },
+      { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: FAQ.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }]} />
     <CvHeader corporate />
     <section className="cv-hero cv-dark"><div className="cv-wrap cv-hero-in">
       <div><p className="cv-kicker">Coonto Corporate · para líderes</p><h1>Os clássicos já viveram <em>o seu dilema.</em></h1>
@@ -145,20 +211,7 @@ export default function Corporate() {
     <section className="cv-sec" id="faq"><div className="cv-wrap">
       <div className="cv-sec-head"><p className="cv-kicker">Perguntas frequentes</p><h2>O que as empresas perguntam antes de contratar.</h2></div>
       <div className="cv-faq">
-        <details className="cv-faq-item"><summary>Vocês entregam um diagnóstico?</summary><p>Não. Entregamos o retrato do grupo, no dia 11, e o relatório final, no dia 35. Eles mostram como os seus líderes decidem diante da autoridade, do silêncio e da voz da equipe, numa situação simulada. Não é diagnóstico psicológico nem avaliação individual.</p></details>
-        <details className="cv-faq-item"><summary>O que a empresa recebe no fim do ciclo?</summary><p>O relatório final, em PDF: participação, as posturas do grupo na obra e nas práticas, pontos de atenção, uma nota técnica com o método e as referências, uma seção para o PGR e a recomendação do próximo nível. Cada líder que concluir recebe um certificado com carga horária.</p></details>
-        <details className="cv-faq-item"><summary>Consigo ver o resultado de cada líder?</summary><p>Não. Você vê em que etapa cada um está e quem está atrasado, mas nunca o que cada pessoa respondeu. Os resultados são sempre do grupo, e nenhum dado aparece para grupos com menos de 5 pessoas. Cada líder vê o próprio perfil.</p></details>
-        <details className="cv-faq-item"><summary>O que os líderes fazem depois da obra?</summary><p>Três práticas, uma por semana, de cerca de 5 minutos cada. São situações de trabalho no mesmo formato da obra, escolhidas pela postura que mais apareceu nas decisões de cada um: custo do silêncio, confiança com acompanhamento ou questionar sem travar.</p></details>
-        <details className="cv-faq-item"><summary>Quanto tempo meus líderes vão gastar?</summary><p>Cerca de 2 horas na obra, em várias sessões ao longo de dez dias, e cerca de 15 minutos nas três práticas. Ninguém sai do trabalho.</p></details>
-        <details className="cv-faq-item"><summary>Isso atende a NR-1?</summary><p>O Coonto pode ser uma das medidas de capacitação de lideranças do seu plano de ação, e o relatório final traz uma seção pronta para o PGR. Ele não é uma avaliação de riscos psicossociais, não substitui o profissional de SST e, sozinho, não garante a conformidade.</p></details>
-        <details className="cv-faq-item"><summary>Vocês garantem mudança de comportamento?</summary><p>Não prometemos isso. O relatório final mostra o que se manteve e o que mudou entre a obra e as práticas, com o aviso de que não é garantia de mudança de comportamento.</p></details>
-        <details className="cv-faq-item"><summary>Quantas pessoas cabem numa turma?</summary><p>A partir de 6 líderes, com até 20 por turma recomendados. Acima disso, dividimos em turmas de 10 a 15.</p></details>
-        <details className="cv-faq-item"><summary>Quanto custa?</summary><p>O valor é por participante, com mínimo de 6, e a vaga da pessoa responsável não é cobrada. Enviamos a proposta com o valor para o tamanho da sua turma. O pagamento é por PIX ou boleto.</p></details>
-        <details className="cv-faq-item"><summary>Eu, responsável, preciso viver a obra?</summary><p>Não é obrigatório, mas recomendamos. Na proposta você escolhe: viver antes da turma, num link próprio que não entra no retrato, ou junto com os líderes.</p></details>
-        <details className="cv-faq-item"><summary>Qual a diferença para um treinamento ou uma palestra?</summary><p>Na palestra o líder ouve. No Coonto ele decide, vê a consequência e depois pratica em situações de trabalho. E a empresa recebe o retrato de como o grupo decide, o que uma palestra não entrega.</p></details>
-        <details className="cv-faq-item"><summary>Precisa instalar alguma coisa?</summary><p>Não. Cada líder recebe um link pessoal e usa no celular ou no computador.</p></details>
-        <details className="cv-faq-item"><summary>E a LGPD?</summary><p>Os dados ficam no Brasil e seguem a LGPD. Os participantes são informados no primeiro acesso de que a empresa vê só os resultados do grupo.</p></details>
-        <details className="cv-faq-item"><summary>E depois dos 35 dias?</summary><p>O relatório final recomenda a próxima obra para o ponto cego do grupo. Ela começa pelo menos um mês depois, com proposta própria e sem renovação automática.</p></details>
+        {FAQ.map(([q, a]) => <details key={q} className="cv-faq-item"><summary>{q}</summary><p>{a}</p></details>)}
       </div>
       <p className="cv-fine">Mais sobre a NR-1 em <a className="cv-link" href={nr1}>Coonto e a NR-1</a>. Outra pergunta? WhatsApp (11) 99481-4644.</p>
     </div></section>
