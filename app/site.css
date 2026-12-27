@@ -177,6 +177,11 @@
 .cv-claro .cv-head { background:rgba(255,255,255,.96); color:var(--ink); border-bottom-color:var(--line); }
 .cv-claro .cv-nav .cv-nav-soft { color:var(--muted); }
 .cv-claro .cv-menu summary { border-color:var(--line); }
+.cv-claro .cv-menu nav { background:#ffffff; color:var(--ink); border:1px solid var(--line); box-shadow:0 20px 50px rgba(0,0,0,.18); }
+.cv-claro .cv-menu nav a { color:var(--ink); }
+.cv-claro .cv-menu nav a:hover { background:#f0f0f0; }
+.cv-claro .cv-menu nav a[aria-current=page] { color:#8a6a00; }
+.cv-claro .cv-menu nav .cv-nav-soft { color:var(--muted); }
 .cv-claro .cv-logo img { filter:none; }
 .cv-claro .cv-logo img { content:url(/images/coonto-logo-escuro.png); }
 .cv-claro .cv-nav a:hover,.cv-claro .cv-nav a[aria-current=page] { color:#8a6a00; }
