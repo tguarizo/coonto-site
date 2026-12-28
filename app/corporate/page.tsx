@@ -4,7 +4,7 @@ import { CvHeader } from "@/components/cv-header";
 import { CvFooter } from "@/components/cv-footer";
 import { ProposalForm } from "@/components/proposal-form";
 
-export const metadata = seo({ linha: "corporate", caminho: "/", titulo: "Coonto Corporate — desenvolvimento de líderes com obras clássicas", descricao: "Seus líderes vivem uma obra clássica, decidem no lugar dos personagens e praticam no trabalho. Um ciclo de 35 dias com o retrato do grupo e relatório final." });
+export const metadata = seo({ linha: "corporate", caminho: "/", titulo: "Coonto Corporate — simulador de decisões para líderes", descricao: "Capacitação de líderes em forma de simulação: cada líder decide dentro de uma obra clássica, leva três práticas para o dia a dia e a empresa recebe o retrato do grupo e evidência para o PGR da NR-1." });
 
 const obras = [
   { titulo: "O Alienista", autor: "Machado de Assis", tema: "Poder, métricas e quem tem coragem de questionar", status: "Disponível", img: "/ler/img/alienista/Casa Verde ao entardecer.jpg" },
@@ -82,10 +82,15 @@ export default function Corporate() {
       { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: FAQ.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }]} />
     <CvHeader corporate />
     <section className="cv-hero cv-dark"><div className="cv-wrap cv-hero-in">
-      <div><p className="cv-kicker">Coonto Corporate · para líderes</p><h1>Os clássicos já viveram <em>o seu dilema.</em></h1>
-        <p className="cv-lead" style={{ marginTop: 24 }}>Seus líderes vivem uma obra clássica completa e decidem no lugar dos personagens. Depois, três práticas curtas levam o que viram para o trabalho. A empresa recebe o retrato de como o grupo decide, sem identificar ninguém. Tudo on-line.</p>
-        <div className="cv-actions"><a className="cv-btn cv-btn-main" href="#proposta">Solicitar proposta</a><a className="cv-btn cv-btn-line" href={exp}>Experimentar O Alienista</a></div>
-        <p className="cv-note">Um ciclo de 35 dias: cerca de 2 horas de obra, em sessões, e três práticas de 5 minutos.</p></div>
+      <div><p className="cv-kicker">Coonto Corporate · capacitação de líderes</p><h1>Um simulador de decisões <em>para os seus líderes.</em></h1>
+        <p className="cv-lead" style={{ marginTop: 24 }}>Cada líder enfrenta, dentro de uma obra clássica, os dilemas de qualquer empresa: poder, pressão, quem decide o que é certo. Vê como reage e leva três práticas de 5 minutos para o dia a dia.</p>
+        <ul className="cv-hero-ganhos">
+          <li><strong>Retrato do grupo</strong> no dia 11 e relatório no fim do ciclo, sem identificar ninguém</li>
+          <li><strong>Evidência de capacitação</strong> de lideranças para o PGR da NR-1</li>
+          <li><strong>Cerca de 2 horas por líder</strong>, on-line, sem tirar ninguém da rotina</li>
+        </ul>
+        <div className="cv-actions"><a className="cv-btn cv-btn-main" href="#proposta">Solicitar proposta</a><a className="cv-btn cv-btn-line" href={exp}>Experimentar 15 minutos</a></div>
+        <p className="cv-note">Por que um clássico? Ninguém se defende de um personagem: diante do doutor Bacamarte, o líder responde o que faria de verdade, não o que o chefe quer ouvir.</p></div>
       <figure className="cv-hero-art"><img src="/ler/img/alienista/u_s21.jpg" alt="O doutor Bacamarte diante da vila de Itaguaí" />
         <figcaption><strong>Quem decide o que é normal?</strong><span>O Alienista, de Machado de Assis</span></figcaption></figure>
     </div></section>

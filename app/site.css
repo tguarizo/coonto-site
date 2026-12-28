@@ -343,3 +343,9 @@
 .cv-steps.cv-steps-4 { grid-template-columns:repeat(4,1fr); }
 @media (max-width:980px){ .cv-steps.cv-steps-4{grid-template-columns:1fr 1fr} }
 @media (max-width:620px){ .cv-steps.cv-steps-4{grid-template-columns:1fr} }
+
+/* Corporate: o que a empresa recebe, no topo */
+.cv-hero-ganhos { list-style:none; margin:22px 0 4px; padding:0; display:grid; gap:10px; }
+.cv-hero-ganhos li { position:relative; padding-left:26px; font-size:1.02rem; line-height:1.45; }
+.cv-hero-ganhos li::before { content:""; position:absolute; left:0; top:.42em; width:12px; height:12px; border-radius:3px; background:#c9a227; }
+.cv-hero-ganhos strong { font-weight:800; }
