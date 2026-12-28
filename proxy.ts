@@ -7,7 +7,7 @@ import { destinoDoHost, privados } from "@/lib/seo-rotas";
 // - no site principal, /corporate leva ao endereço do Corporate (quando ele estiver configurado).
 const corporateDomain = () => (process.env.CORPORATE_DOMAIN || "").toLowerCase();
 const mainDomain = () => (process.env.DOMAIN || "").toLowerCase();
-const doCorporate = ["/robots.txt", "/sitemap.xml", "/llms.txt", "/corporate", "/ler", "/images", "/videos", "/api/propostas", "/api/leitura", "/_next", "/favicon"];
+const doCorporate = ["/robots.txt", "/sitemap.xml", "/llms.txt", "/corporate", "/ler", "/images", "/videos", "/api/propostas", "/api/leitura", "/api/auth", "/api/corporate", "/turma", "/convite", "/meu-ciclo", "/entrar", "/_next", "/favicon"];
 
 // Fora dos buscadores: ambientes de teste, áreas internas, o player (aplicativo) e as áreas privadas.
 function semIndice(res: NextResponse, host: string, path: string) {

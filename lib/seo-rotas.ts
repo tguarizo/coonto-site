@@ -12,7 +12,7 @@ export function destinoDoHost(host: string): Destino {
 }
 
 /** Áreas privadas ou de uso interno: nunca vão para buscadores. */
-export const privados = ["/backoffice", "/login", "/minha-biblioteca", "/ambientes", "/professor", "/gestao-escolar", "/gestao-rede", "/curadoria", "/checkout", "/pagamento", "/parceiro-comercial", "/api/", "/rc2-preview", "/pesquisa", "/atividades", "/offline"];
+export const privados = ["/backoffice", "/login", "/minha-biblioteca", "/ambientes", "/professor", "/gestao-escolar", "/gestao-rede", "/curadoria", "/checkout", "/pagamento", "/parceiro-comercial", "/api/", "/rc2-preview", "/pesquisa", "/atividades", "/offline", "/turma", "/convite", "/meu-ciclo", "/entrar"];
 
 /** Robôs de busca e de IA que convidamos explicitamente. */
 export const robosIA = ["Googlebot", "Bingbot", "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "anthropic-ai", "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot", "Applebot-Extended", "DuckAssistBot", "meta-externalagent", "Amazonbot", "CCBot"];
