@@ -83,7 +83,8 @@ export default function Corporate() {
     <CvHeader corporate />
     <section className="cv-hero cv-dark"><div className="cv-wrap cv-hero-in">
       <div><p className="cv-kicker">Coonto Corporate · capacitação de líderes</p><h1>Um simulador de decisões <em>para os seus líderes.</em></h1>
-        <p className="cv-lead" style={{ marginTop: 24 }}>Cada líder enfrenta, dentro de uma obra clássica, os dilemas de qualquer empresa: poder, pressão, quem decide o que é certo. Vê como reage e leva três práticas de 5 minutos para o dia a dia.</p>
+        <p className="cv-lead" style={{ marginTop: 24 }}>Seus líderes decidem no lugar dos personagens de um clássico, diante de dilemas que toda empresa conhece: pressão por resultado, uso do poder, discordar ou ficar calado. Cada um vê o próprio jeito de decidir e leva três práticas curtas para o trabalho.</p>
+        <p className="cv-hero-para">Para a empresa:</p>
         <ul className="cv-hero-ganhos">
           <li><strong>Retrato do grupo</strong> no dia 11 e relatório no fim do ciclo, sem identificar ninguém</li>
           <li><strong>Evidência de capacitação</strong> de lideranças para o PGR da NR-1</li>
