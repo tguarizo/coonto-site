@@ -83,15 +83,16 @@ export default function Corporate() {
     <CvHeader corporate />
     <section className="cv-hero cv-dark"><div className="cv-wrap cv-hero-in">
       <div><p className="cv-kicker">Coonto Corporate · capacitação de líderes</p><h1>Um simulador de decisões <em>para os seus líderes.</em></h1>
-        <p className="cv-lead" style={{ marginTop: 24 }}>Seus líderes decidem no lugar dos personagens de um clássico, diante de dilemas que toda empresa conhece: pressão por resultado, uso do poder, discordar ou ficar calado. Cada um vê o próprio jeito de decidir e leva três práticas curtas para o trabalho.</p>
-        <p className="cv-hero-para">Para a empresa:</p>
+        <p className="cv-lead" style={{ marginTop: 24 }}>Seus líderes decidem no lugar dos personagens de um clássico, diante de dilemas que toda empresa conhece: pressão por resultado, uso do poder, discordar ou ficar calado. Depois, enfrentam três situações de trabalho no mesmo formato, uma por semana, escolhidas pelo jeito como cada um decidiu na obra.</p>
+        <p className="cv-hero-para">A empresa recebe:</p>
         <ul className="cv-hero-ganhos">
-          <li><strong>Retrato do grupo</strong> no dia 11 e relatório no fim do ciclo, sem identificar ninguém</li>
-          <li><strong>Evidência de capacitação</strong> de lideranças para o PGR da NR-1</li>
-          <li><strong>Cerca de 2 horas por líder</strong>, on-line, sem tirar ninguém da rotina</li>
+          <li><strong>O retrato de como o grupo decide</strong>, no dia 11, sem identificar ninguém</li>
+          <li><strong>O relatório final</strong>, no dia 35: as posturas do grupo na obra e no trabalho e os pontos de atenção</li>
+          <li><strong>Evidência de capacitação</strong> de lideranças para o PGR da NR-1, com certificado para cada líder</li>
         </ul>
         <div className="cv-actions"><a className="cv-btn cv-btn-main" href="#proposta">Solicitar proposta</a><a className="cv-btn cv-btn-line" href={exp}>Experimentar 15 minutos</a></div>
-        <p className="cv-note">Por que um clássico? Ninguém se defende de um personagem: diante do doutor Bacamarte, o líder responde o que faria de verdade, não o que o chefe quer ouvir.</p></div>
+        <p className="cv-note">Cerca de 2 horas por líder na obra, on-line e em sessões, e 15 minutos nas três situações. Ninguém sai do trabalho.</p>
+        <p className="cv-note" style={{ marginTop: 6 }}>Por que um clássico? Ninguém se defende de um personagem: diante do doutor Bacamarte, o líder responde o que faria de verdade, não o que o chefe quer ouvir.</p></div>
       <figure className="cv-hero-art"><img src="/ler/img/alienista/u_s21.jpg" alt="O doutor Bacamarte diante da vila de Itaguaí" />
         <figcaption><strong>Quem decide o que é normal?</strong><span>O Alienista, de Machado de Assis</span></figcaption></figure>
     </div></section>
