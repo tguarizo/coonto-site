@@ -350,3 +350,4 @@
 .cv-hero-ganhos li { position:relative; padding-left:26px; font-size:1.02rem; line-height:1.45; }
 .cv-hero-ganhos li::before { content:""; position:absolute; left:0; top:.42em; width:12px; height:12px; border-radius:3px; background:#c9a227; }
 .cv-hero-ganhos strong { font-weight:800; }
+.cv-hero .cv-lead strong { font-weight:800; color:var(--ink); }
