@@ -15,18 +15,23 @@ export async function POST(request: Request) {
     if (text(body.website, 200)) return Response.json({ ok: true }, { status: 201 }); // armadilha para robôs
     const line = kind === "empresa" || text(body.line, 20) === "corporate" ? "corporate" : "literatura";
     const people = Number.parseInt(text(body.people, 9), 10);
+    // Pedido vindo de uma landing em outro idioma: a equipe precisa saber em que língua responder.
+    const idiomas: Record<string, string> = { en: "inglês", es: "espanhol", "pt-PT": "português de Portugal" };
+    const idioma = idiomas[text(body.lang, 10)] || "";
+    const mensagem = [idioma && `[Pedido feito na página em ${idioma}]`, text(body.message, 4000)].filter(Boolean).join("\n") || null;
     const id = crypto.randomUUID();
     await query(`INSERT INTO license_requests (id,line,kind,name,email,phone,organization,role,people,city,state,works,message)
       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13)`,
       [id, line, kind, name, email, text(body.phone, 40) || null, organization, text(body.role, 120) || null,
         Number.isFinite(people) && people > 0 ? people : null, text(body.city, 120) || null, text(body.state, 2).toUpperCase() || null,
-        text(body.works, 400) || null, text(body.message, 4000) || null]);
+        text(body.works, 400) || null, mensagem]);
     await recordCrmEvent({ type: "license_request_received", relatedType: "license_request", relatedId: id, channel: `${line}:${kind}` });
     // Aviso para a equipe: um pedido não pode ficar parado no CRM sem ninguém saber.
     const equipe = (process.env.NOTIFY_EMAILS || process.env.ADMIN_EMAILS || "").split(",").map(x => x.trim()).filter(Boolean);
     if (equipe.length) {
       const linhas = [
         `Novo pedido de proposta (${line === "corporate" ? "Coonto Corporate" : "Coonto Literatura"}, ${kind})`, "",
+        idioma && `Idioma da página: ${idioma} (responda nesse idioma)`,
         `Organização: ${organization}`, `Nome: ${name}`, `E-mail: ${email}`,
         text(body.phone, 40) && `Telefone: ${text(body.phone, 40)}`, text(body.role, 120) && `Cargo: ${text(body.role, 120)}`,
         Number.isFinite(people) && people > 0 && `Pessoas: ${people}`,

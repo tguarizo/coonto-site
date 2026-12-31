@@ -9,6 +9,9 @@ const corporateDomain = () => (process.env.CORPORATE_DOMAIN || "").toLowerCase()
 const mainDomain = () => (process.env.DOMAIN || "").toLowerCase();
 const doCorporate = ["/robots.txt", "/sitemap.xml", "/llms.txt", "/corporate", "/ler", "/images", "/videos", "/api/propostas", "/api/leitura", "/api/auth", "/api/corporate", "/turma", "/convite", "/meu-ciclo", "/entrar", "/_next", "/favicon"];
 
+// Landings em outros idiomas (o português do Brasil fica na raiz).
+const idiomasLanding = ["/en", "/es", "/pt-pt"];
+
 // Fora dos buscadores: ambientes de teste, áreas internas, o player (aplicativo) e as áreas privadas.
 function semIndice(res: NextResponse, host: string, path: string) {
   const fora = destinoDoHost(host) === "fechado" || privados.some(p => path === p.replace(/\/$/, "") || path.startsWith(p.endsWith("/") ? p : p + "/")) || (path.startsWith("/ler/") && path.endsWith(".html"));
@@ -29,12 +32,14 @@ function rota(request: NextRequest): NextResponse {
     if (path === "/") { const url = request.nextUrl.clone(); url.pathname = "/corporate"; return NextResponse.rewrite(url); }
     if (path === "/experimentar") { const url = request.nextUrl.clone(); url.pathname = "/corporate/experimentar"; return NextResponse.rewrite(url); }
     if (path === "/nr-1") { const url = request.nextUrl.clone(); url.pathname = "/corporate/nr-1"; return NextResponse.rewrite(url); }
+    if (idiomasLanding.includes(path)) { const url = request.nextUrl.clone(); url.pathname = `/corporate${path}`; return NextResponse.rewrite(url); }
     if (doCorporate.some(p => path === p || path.startsWith(p + "/") || path.startsWith(p + "."))) return NextResponse.next();
     if (main) return NextResponse.redirect(`https://${main}${path}${request.nextUrl.search}`, 308);
   }
   if (corp && main && host === main && path === "/corporate") return NextResponse.redirect(`https://${corp}/`, 308);
   if (corp && main && host === main && path === "/corporate/experimentar") return NextResponse.redirect(`https://${corp}/experimentar`, 308);
   if (corp && main && host === main && path === "/corporate/nr-1") return NextResponse.redirect(`https://${corp}/nr-1`, 308);
+  if (corp && main && host === main && idiomasLanding.some(p => path === `/corporate${p}`)) return NextResponse.redirect(`https://${corp}${path.slice("/corporate".length)}`, 308);
   return NextResponse.next();
 }
 
