@@ -38,7 +38,7 @@ function CvFooterTraduzido({ linha, idioma }: { linha: "literatura" | "corporate
     {corp ? <div className="cv-foot-in">
       <div><img src="/images/coonto-logo.png" alt="Coonto" /><p>{t.corpSobre}</p></div>
       <div><strong>{t.corpLinks.titulo}</strong><a href="#como">{t.corpLinks.como}</a><a href="#relatorio">{t.corpLinks.recebe}</a><a href="#exemplo">{t.corpLinks.obras}</a><a href="#formatos">{t.corpLinks.ciclo}</a><a href="#faq">{t.corpLinks.faq}</a></div>
-      <div><strong>{t.comecar}</strong><a href={process.env.CORPORATE_DOMAIN ? "/experimentar" : "/corporate/experimentar"}>{t.experimentar}</a><a href="#proposta">{t.proposta}</a><a href={hrefLanding("literatura", idioma)}>{t.educacional}</a></div>
+      <div><strong>{t.comecar}</strong><a href={`/ler/experimento.html?obra=${({ "pt-PT": "mandarim", en: "bartleby", es: "lucanor" } as Record<string, string>)[idioma]}`}>{t.experimentar}</a><a href="#proposta">{t.proposta}</a><a href={hrefLanding("literatura", idioma)}>{t.educacional}</a></div>
       {contato}
     </div> : <div className="cv-foot-in">
       <div><img src="/images/coonto-logo.png" alt="Coonto" /><p>{t.eduSobre}</p></div>

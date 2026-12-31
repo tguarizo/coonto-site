@@ -16,6 +16,9 @@ export function LandingCorporate({ idioma }: { idioma: Idioma }) {
   const br = idioma === "pt-BR";
   const nr1 = process.env.CORPORATE_DOMAIN ? "/nr-1" : "/corporate/nr-1";
   const exp = process.env.CORPORATE_DOMAIN ? "/experimentar" : "/corporate/experimentar";
+  // Experiência curta no idioma da página (em português do Brasil continua a degustação de O Alienista)
+  const curta = ({ "pt-PT": "mandarim", en: "bartleby", es: "lucanor" } as Record<string, string>)[idioma];
+  const expIdioma = curta ? `/ler/experimento.html?obra=${curta}` : exp;
   const caminho = PREFIXO[idioma] || "/";
   return <main className="cv cv-corp cv-claro" lang={br ? undefined : idioma}>
     <JsonLd data={[organizacao("corporate"),
@@ -31,7 +34,7 @@ export function LandingCorporate({ idioma }: { idioma: Idioma }) {
         <ul className="cv-hero-ganhos">
           {T.hero.ganhos.map(g => <li key={g}><Rico texto={g} /></li>)}
         </ul>
-        <div className="cv-actions"><a className="cv-btn cv-btn-main" href="#proposta">{T.hero.proposta}</a><a className="cv-btn cv-btn-line" href={exp}>{T.hero.experimentar}</a></div>
+        <div className="cv-actions"><a className="cv-btn cv-btn-main" href="#proposta">{T.hero.proposta}</a><a className="cv-btn cv-btn-line" href={expIdioma}>{T.hero.experimentar}</a></div>
         <p className="cv-note">{T.hero.nota1}</p>
         <p className="cv-note" style={{ marginTop: 6 }}>{T.hero.nota2}</p>
         {T.hero.aviso && <p className="cv-note cv-aviso-idioma">{T.hero.aviso}</p>}</div>
@@ -97,7 +100,7 @@ export function LandingCorporate({ idioma }: { idioma: Idioma }) {
           <div className="cv-hbars"><div><span>{T.rel.part.obra}</span><i><u style={{ width: "100%" }} /></i><b>9</b></div><div><span>{T.rel.part.praticas}</span><i><u style={{ width: "89%" }} /></i><b>8</b></div></div></div>
       </div>
       <p className="cv-fine">{T.rel.fine}</p>
-      <div className="cv-actions" style={{ marginTop: 18 }}><a className="cv-btn cv-btn-main" href={exp}>{T.rel.botao}</a></div>
+      <div className="cv-actions" style={{ marginTop: 18 }}><a className="cv-btn cv-btn-main" href={expIdioma}>{T.rel.botao}</a></div>
     </div></section>
 
     <section className="cv-sec"><div className="cv-wrap">
