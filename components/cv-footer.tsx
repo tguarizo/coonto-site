@@ -1,6 +1,9 @@
 import { COONTO_VERSION, LANDING_VERSIONS, isTestEnvironment } from "@/lib/version";
+import { hrefLanding, type Idioma } from "@/lib/i18n";
+import { TEXTOS_COMUNS } from "@/lib/i18n-comum";
 
-export function CvFooter({ linha = "literatura", foraDaLanding = false }: { linha?: "literatura" | "corporate"; foraDaLanding?: boolean }) {
+export function CvFooter({ linha = "literatura", foraDaLanding = false, idioma }: { linha?: "literatura" | "corporate"; foraDaLanding?: boolean; idioma?: Idioma }) {
+  if (idioma && idioma !== "pt-BR") return <CvFooterTraduzido linha={linha} idioma={idioma} />;
   const m = process.env.CORPORATE_DOMAIN && process.env.DOMAIN ? `https://${process.env.DOMAIN}` : "";
   const c = process.env.CORPORATE_DOMAIN ? `https://${process.env.CORPORATE_DOMAIN}/` : "/corporate";
   const corp = linha === "corporate";
@@ -22,5 +25,28 @@ export function CvFooter({ linha = "literatura", foraDaLanding = false }: { linh
     </div>}
     <small>© 2026 Coonto, uma empresa do grupo MMCenter · Os textos das obras em domínio público são reproduzidos sem alteração, com os créditos.</small>
     <small className="cv-ver">{linha === "corporate" ? "Coonto Corporate" : "Coonto Literatura"} · página v{LANDING_VERSIONS[linha]} · sistema v{COONTO_VERSION}{isTestEnvironment() ? " · ambiente de testes" : ""}</small>
+  </div></footer>;
+}
+
+/** Rodapé das landings em outros idiomas: só links que existem no idioma (âncoras, player e a outra linha). */
+function CvFooterTraduzido({ linha, idioma }: { linha: "literatura" | "corporate"; idioma: Exclude<Idioma, "pt-BR"> }) {
+  const t = TEXTOS_COMUNS[idioma].rodape;
+  const corp = linha === "corporate";
+  const m = process.env.CORPORATE_DOMAIN && process.env.DOMAIN ? `https://${process.env.DOMAIN}` : "";
+  const contato = <div><strong>{t.contato}</strong><a href="https://wa.me/5511994814644" target="_blank" rel="noopener">{t.whatsapp}</a><a href="tel:+5511973798041">{t.vendas}</a><a href="mailto:vendas@coonto.com">vendas@coonto.com</a></div>;
+  return <footer className="cv-foot"><div className="cv-wrap">
+    {corp ? <div className="cv-foot-in">
+      <div><img src="/images/coonto-logo.png" alt="Coonto" /><p>{t.corpSobre}</p></div>
+      <div><strong>{t.corpLinks.titulo}</strong><a href="#como">{t.corpLinks.como}</a><a href="#relatorio">{t.corpLinks.recebe}</a><a href="#exemplo">{t.corpLinks.obras}</a><a href="#formatos">{t.corpLinks.ciclo}</a><a href="#faq">{t.corpLinks.faq}</a></div>
+      <div><strong>{t.comecar}</strong><a href={process.env.CORPORATE_DOMAIN ? "/experimentar" : "/corporate/experimentar"}>{t.experimentar}</a><a href="#proposta">{t.proposta}</a><a href={hrefLanding("literatura", idioma)}>{t.educacional}</a></div>
+      {contato}
+    </div> : <div className="cv-foot-in">
+      <div><img src="/images/coonto-logo.png" alt="Coonto" /><p>{t.eduSobre}</p></div>
+      <div><strong>{t.eduLer}</strong><a href={`${m}/ler/index.html?obra=alienista&linha=literatura`}>{t.eduComecar}</a><a href="#como">{t.eduComo}</a></div>
+      <div><strong>{t.eduCoonto}</strong><a href="#contato">{t.proposta}</a><a href={hrefLanding("corporate", idioma)}>{t.eduCorporate}</a></div>
+      {contato}
+    </div>}
+    <small>{t.direitos}</small>
+    <small className="cv-ver">{corp ? "Coonto Corporate" : "Coonto Literatura"} · {t.pagina} v{LANDING_VERSIONS[linha]} · {t.sistema} v{COONTO_VERSION}{isTestEnvironment() ? ` · ${t.testes}` : ""}</small>
   </div></footer>;
 }

@@ -351,3 +351,17 @@
 .cv-hero-ganhos li::before { content:""; position:absolute; left:0; top:.42em; width:12px; height:12px; border-radius:3px; background:#c9a227; }
 .cv-hero-ganhos strong { font-weight:800; }
 .cv-hero .cv-lead strong { font-weight:800; color:var(--ink); }
+/* Seletor de idioma das landings (canto superior direito) */
+.cv-lang { position:relative; margin-left:6px; flex:none; }
+.cv-lang summary { list-style:none; cursor:pointer; display:flex; align-items:center; gap:6px; padding:8px 12px; border:1px solid rgba(255,255,255,.3); border-radius:999px; font-weight:800; font-size:.82rem; letter-spacing:.04em; }
+.cv-lang summary::-webkit-details-marker { display:none; }
+.cv-lang nav { position:absolute; right:0; top:calc(100% + 10px); display:flex; flex-direction:column; gap:2px; min-width:210px; padding:8px; border-radius:16px; background:var(--navy2); box-shadow:0 20px 60px rgba(0,0,0,.4); z-index:60; }
+.cv-lang nav a { padding:10px 12px; border-radius:10px; font-weight:700; font-size:.92rem; }
+.cv-lang nav a:hover { background:rgba(255,255,255,.08); }
+.cv-lang nav a[aria-current] { font-weight:850; box-shadow:inset 3px 0 0 var(--mint); }
+.cv-claro .cv-lang summary { border-color:var(--line); }
+.cv-claro .cv-lang nav { background:#ffffff; color:var(--ink); border:1px solid var(--line); box-shadow:0 20px 50px rgba(0,0,0,.18); }
+.cv-claro .cv-lang nav a { color:var(--ink); }
+.cv-claro .cv-lang nav a:hover { background:#f0f0f0; }
+.cv-aviso-idioma { margin-top:10px !important; font-weight:700; }
+@media (max-width:900px){ .cv-lang { margin-left:0; } .cv-lang summary { padding:9px 11px; } .cv-head-in { gap:12px; } }

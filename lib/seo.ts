@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { IDIOMAS, OG_LOCALE, PREFIXO, type Idioma } from "@/lib/i18n";
 
 // SEO do Coonto: cada linha tem o próprio endereço oficial (canonical) e a própria prévia de compartilhamento.
 export type Linha = "literatura" | "corporate";
@@ -18,7 +19,7 @@ export function urlPublica(linha: Linha, caminho: string) {
 
 const imagens: Record<Linha, string> = { literatura: "/og/og-coonto.jpg", corporate: "/corporate/og-corporate.jpg" };
 
-export function seo({ linha, caminho, titulo, descricao, imagem }: { linha: Linha; caminho: string; titulo: string; descricao: string; imagem?: string }): Metadata {
+export function seo({ linha, caminho, titulo, descricao, imagem, idioma }: { linha: Linha; caminho: string; titulo: string; descricao: string; imagem?: string; idioma?: Idioma }): Metadata {
   const url = urlPublica(linha, caminho);
   const img = imagem || imagens[linha];
   const base = linha === "corporate" && dominioCorporate() ? `https://${dominioCorporate()}` : `https://${dominioPrincipal()}`;
@@ -27,8 +28,11 @@ export function seo({ linha, caminho, titulo, descricao, imagem }: { linha: Linh
   return {
     title: titulo,
     description: descricao,
-    alternates: { canonical: url },
-    openGraph: { type: "website", locale: "pt_BR", siteName: site, url, title: titulo, description: descricao, images: [{ url: imgUrl, width: 1200, height: 630, alt: titulo }] },
+    // Landings com versões em outros idiomas: cada uma aponta para as demais (hreflang).
+    alternates: idioma
+      ? { canonical: url, languages: { ...Object.fromEntries(IDIOMAS.map(i => [i, urlPublica(linha, PREFIXO[i] || "/")])), "x-default": urlPublica(linha, "/") } }
+      : { canonical: url },
+    openGraph: { type: "website", locale: idioma ? OG_LOCALE[idioma] : "pt_BR", ...(idioma ? { alternateLocale: IDIOMAS.filter(i => i !== idioma).map(i => OG_LOCALE[i]) } : {}), siteName: site, url, title: titulo, description: descricao, images: [{ url: imgUrl, width: 1200, height: 630, alt: titulo }] },
     twitter: { card: "summary_large_image", title: titulo, description: descricao, images: [imgUrl] },
   };
 }
